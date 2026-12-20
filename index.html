@@ -222,6 +222,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         </select>
       </label>
       <label class="row" id="r-until" hidden><span>繰り返し終了</span><input type="date" id="f-until" aria-label="繰り返しの終了日。空欄なら無期限"></label>
+      <label class="row sw"><span style="width:auto;color:var(--ink)">前日の18時に通知</span><input type="checkbox" id="f-remind"></label>
+      <p class="note" id="f-remnote" hidden>保存後、右上「…」の「通知つき予定をカレンダーに追加」でiPhoneのカレンダーに登録すると、前日18時に通知が届きます。</p>
       <label class="row"><span>場所</span><input id="f-place" maxlength="120" placeholder="場所を追加"></label>
       <label class="fcol"><span>メモ</span><textarea id="f-notes" rows="3" maxlength="2000" placeholder="メモを追加"></textarea></label>
       <p id="f-err" class="err" role="alert" hidden></p>
@@ -233,10 +235,12 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <div id="bk" class="sheet" hidden>
   <div class="scrim" id="bk-scrim"></div>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="bk-title">
-    <div class="sh-head"><span style="width:60px"></span><h2 id="bk-title">バックアップ</h2><button type="button" class="ghost" id="bk-close">閉じる</button></div>
+    <div class="sh-head"><span style="width:60px"></span><h2 id="bk-title">通知・バックアップ</h2><button type="button" class="ghost" id="bk-close">閉じる</button></div>
     <div class="sh-body">
       <p class="note" style="margin:8px 0 14px">予定・日記・ランニング記録はこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
       <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">予定・日記・ランを書き出す (ファイル保存)</button>
+      <button type="button" class="primary" id="bk-ics" style="height:44px;border-radius:10px;margin-top:12px">通知つき予定をカレンダーに追加 (.ics)</button>
+      <p class="note" style="margin:8px 0 0">「前日の18時に通知」をオンにした、これからの予定をカレンダー用のファイルにします。ファイルを開いて「カレンダーに追加」すると、iPhoneのカレンダーから前日18時に通知が届きます。予定を増やしたり変えたりしたら、もう一度書き出してください。</p>
       <label class="danger" style="display:grid;place-items:center;border-color:var(--accent);color:var(--accent);cursor:pointer">バックアップから読み込む<input type="file" id="bk-file" accept="application/json,.json" hidden></label>
     </div>
   </div>
@@ -599,12 +603,14 @@ function onStartChange(){const s=vs();if(!s)return;setEnd(new Date(s.getTime()+d
 ['f-sd','f-st'].forEach(id=>$(id).addEventListener('change',onStartChange));
 ['f-ed','f-et'].forEach(id=>$(id).addEventListener('change',syncDur));
 $('f-allday').addEventListener('change',()=>{applyAllDay();if($('f-allday').checked){const s=vs(),e=ve();durMs=(s&&e&&e>=s)?Math.max(0,sod(e)-sod(s)):0}else{durMs=36e5;const s=parseD($('f-sd').value||dkey(cur));const st=new Date(s.getFullYear(),s.getMonth(),s.getDate(),9,0);$('f-sd').value=dkey(st);$('f-st').value=hm(st);setEnd(new Date(st.getTime()+durMs))}});
+$('f-remind').addEventListener('change',()=>{$('f-remnote').hidden=!$('f-remind').checked});
 $('f-repeat').addEventListener('change',()=>{$('r-until').hidden=$('f-repeat').value==='none'});
 function fillSheet(v){
   $('f-title').value=v.title||'';$('f-allday').checked=!!v.allDay;
   $('f-sd').value=v.sd;$('f-st').value=v.st||'09:00';$('f-ed').value=v.ed;$('f-et').value=v.et||'10:00';
   $('f-repeat').value=v.repeat||'none';$('f-until').value=v.until||'';
   $('f-place').value=v.place||'';$('f-notes').value=v.notes||'';
+  $('f-remind').checked=!!v.remind;$('f-remnote').hidden=!v.remind;
   $('r-until').hidden=$('f-repeat').value==='none';applyAllDay();buildCats();syncDur();
   $('f-err').hidden=true;
   $('f-note').hidden=!(edId&&($('f-repeat').value!=='none'));
@@ -612,7 +618,7 @@ function fillSheet(v){
   $('sh-title').textContent=edId?'予定の編集':'新しい予定';
 }
 function readSheet(){
-  return {id:edId,cat:edCat,title:$('f-title').value,allDay:$('f-allday').checked,sd:$('f-sd').value,st:$('f-st').value,ed:$('f-ed').value,et:$('f-et').value,repeat:$('f-repeat').value,until:$('f-until').value,place:$('f-place').value,notes:$('f-notes').value};
+  return {id:edId,cat:edCat,title:$('f-title').value,allDay:$('f-allday').checked,sd:$('f-sd').value,st:$('f-st').value,ed:$('f-ed').value,et:$('f-et').value,repeat:$('f-repeat').value,until:$('f-until').value,place:$('f-place').value,notes:$('f-notes').value,remind:$('f-remind').checked};
 }
 function openEditor(a){
   let v;
@@ -620,10 +626,10 @@ function openEditor(a){
   else if(a.id){
     const ev=events.get(a.id);if(!ev)return;
     edId=ev.id;edCat=ev.cat||'work';
-    v={title:ev.title,allDay:!!ev.allDay,sd:ev.start.slice(0,10),st:ev.allDay?'09:00':ev.start.slice(11,16),ed:(ev.end||ev.start).slice(0,10),et:ev.allDay?'10:00':(ev.end||ev.start).slice(11,16),repeat:ev.repeat||'none',until:ev.until||'',place:ev.place||'',notes:ev.notes||''};
+    v={title:ev.title,allDay:!!ev.allDay,sd:ev.start.slice(0,10),st:ev.allDay?'09:00':ev.start.slice(11,16),ed:(ev.end||ev.start).slice(0,10),et:ev.allDay?'10:00':(ev.end||ev.start).slice(11,16),repeat:ev.repeat||'none',until:ev.until||'',place:ev.place||'',notes:ev.notes||'',remind:ev.remind===true};
   }else{
     edId=null;edCat='work';const s=a.start,e=new Date(s.getTime()+36e5);
-    v={title:'',allDay:false,sd:dkey(s),st:hm(s),ed:dkey(e),et:hm(e),repeat:'none',until:'',place:'',notes:''};
+    v={title:'',allDay:false,sd:dkey(s),st:hm(s),ed:dkey(e),et:hm(e),repeat:'none',until:'',place:'',notes:'',remind:true};
   }
   fillSheet(v);
   $('sheet').hidden=false;
@@ -642,7 +648,7 @@ $('form').addEventListener('submit',e=>{
   const s=parseDT(v.sd+'T'+(allDay?'00:00':v.st)),en=parseDT(v.ed+'T'+(allDay?'00:00':v.et));
   if(allDay?en<s:en<=s)return fail('終了は開始より後にしてください。');
   if(v.repeat!=='none'&&v.until&&v.until<v.sd)return fail('繰り返しの終了日は開始日以降にしてください。');
-  const ev={id:edId||newId(),title:(v.title||'').trim()||'(件名なし)',cat:v.cat,allDay,start:allDay?v.sd:v.sd+'T'+v.st,end:allDay?v.ed:v.ed+'T'+v.et,repeat:v.repeat,until:v.repeat==='none'?'':v.until,place:(v.place||'').trim(),notes:(v.notes||'').trim()};
+  const ev={id:edId||newId(),title:(v.title||'').trim()||'(件名なし)',cat:v.cat,allDay,start:allDay?v.sd:v.sd+'T'+v.st,end:allDay?v.ed:v.ed+'T'+v.et,repeat:v.repeat,until:v.repeat==='none'?'':v.until,place:(v.place||'').trim(),notes:(v.notes||'').trim(),remind:!!v.remind};
   closeEditor();
   cur=sod(s);
   saveEvent(ev);
@@ -657,6 +663,56 @@ $('b-del').addEventListener('click',()=>{
 function openBk(){$('bk').hidden=false}
 function closeBk(){$('bk').hidden=true}
 $('b-menu').onclick=openBk;$('bk-close').onclick=closeBk;$('bk-scrim').onclick=closeBk;
+// ===== 通知つきカレンダー書き出し (.ics) =====
+const icsT=s=>String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+function icsFold(l){const enc=new TextEncoder();let out='',cur='',n=0;for(const ch of l){const b=enc.encode(ch).length;if(n+b>73){out+=cur+'\r\n ';cur='';n=1}cur+=ch;n+=b}return out+cur}
+const icsD=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+const icsDT=d=>icsD(d)+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+const icsUTC=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+const FREQ={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY',yearly:'YEARLY'};
+function icsEvent(ev,stamp){
+  const allDay=!!ev.allDay;
+  const s=allDay?parseD(ev.start):parseDT(ev.start);
+  const e=allDay?addDays(parseD(ev.end||ev.start),1):parseDT(ev.end||ev.start);
+  const L=['BEGIN:VEVENT','UID:'+ev.id+'@yotei','DTSTAMP:'+stamp];
+  if(allDay)L.push('DTSTART;VALUE=DATE:'+icsD(s),'DTEND;VALUE=DATE:'+icsD(e));
+  else L.push('DTSTART;TZID=Asia/Tokyo:'+icsDT(s),'DTEND;TZID=Asia/Tokyo:'+icsDT(e));
+  L.push('SUMMARY:'+icsT(ev.title));
+  if(ev.place)L.push('LOCATION:'+icsT(ev.place));
+  if(ev.notes)L.push('DESCRIPTION:'+icsT(ev.notes));
+  if(FREQ[ev.repeat]){
+    let r='RRULE:FREQ='+FREQ[ev.repeat];
+    if(ev.until){const u=parseD(ev.until);r+=';UNTIL='+(allDay?icsD(u):icsUTC(new Date(Date.UTC(u.getFullYear(),u.getMonth(),u.getDate(),23,59,59)-9*36e5)))}
+    L.push(r);
+  }
+  const r18=new Date(s.getFullYear(),s.getMonth(),s.getDate()-1,18,0);
+  const mins=Math.round((s-r18)/60000),H=Math.floor(mins/60),M=mins%60;
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsT('明日の予定: '+ev.title+(allDay?'':' '+hm(s))),'TRIGGER:-PT'+H+'H'+(M?M+'M':''),'END:VALARM','END:VEVENT');
+  return L;
+}
+function buildICS(list){
+  const stamp=icsUTC(new Date());
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//yotei//JA','CALSCALE:GREGORIAN','X-WR-CALNAME:行動予定表','X-WR-TIMEZONE:Asia/Tokyo','BEGIN:VTIMEZONE','TZID:Asia/Tokyo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:+0900','TZOFFSETTO:+0900','TZNAME:JST','END:STANDARD','END:VTIMEZONE'];
+  list.forEach(ev=>L.push(...icsEvent(ev,stamp)));
+  L.push('END:VCALENDAR');
+  return L.map(icsFold).join('\r\n')+'\r\n';
+}
+function remindTargets(){
+  const today=sod(new Date());
+  return [...events.values()].filter(ev=>{
+    if(ev.remind!==true)return false;
+    if(!ev.repeat||ev.repeat==='none')return sod(ev.allDay?parseD(ev.end||ev.start):parseDT(ev.end||ev.start))>=today;
+    return !ev.until||parseD(ev.until)>=today;
+  });
+}
+$('bk-ics').onclick=()=>{
+  const list=remindTargets();
+  if(!list.length){toast('「前日の18時に通知」をオンにした、これからの予定がありません');return}
+  const blob=new Blob([buildICS(list)],{type:'text/calendar;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yotei-reminders.ics';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast(list.length+'件の予定を書き出しました');
+};
 $('bk-export').onclick=()=>{
   const blob=new Blob([JSON.stringify({app:'koudou-yotei',version:3,events:[...events.values()],diary,runs},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yotei-backup-'+dkey(new Date())+'.json';
@@ -667,7 +723,7 @@ $('bk-file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
     const j=JSON.parse(await f.text());const arr=Array.isArray(j)?j:j.events;
-    let n=0;(arr||[]).forEach(x=>{if(x&&x.id&&x.title!=null&&x.start&&!isNaN(parseDT(String(x.start).slice(0,16)))){events.set(String(x.id),{id:String(x.id),title:String(x.title),cat:x.cat,allDay:!!x.allDay,start:String(x.start),end:String(x.end||x.start),repeat:x.repeat||'none',until:x.until||'',place:x.place||'',notes:x.notes||''});n++}});
+    let n=0;(arr||[]).forEach(x=>{if(x&&x.id&&x.title!=null&&x.start&&!isNaN(parseDT(String(x.start).slice(0,16)))){events.set(String(x.id),{id:String(x.id),title:String(x.title),cat:x.cat,allDay:!!x.allDay,start:String(x.start),end:String(x.end||x.start),repeat:x.repeat||'none',until:x.until||'',place:x.place||'',notes:x.notes||'',remind:x.remind===true});n++}});
     let m=0;
     if(j&&j.diary&&typeof j.diary==='object'){for(const k of Object.keys(j.diary)){const d=j.diary[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d&&typeof d.t==='string'&&d.t.trim()){const old=diary[k];if(!old||String(d.u||'')>String(old.u||'')){diary[k]={t:d.t,u:String(d.u||new Date().toISOString())};m++}}}mirrorDiary()}
     let r=0;
