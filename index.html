@@ -33,8 +33,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ib{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
 .ib:active,.ib.on{background:var(--sel)}
 .pill{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:16px;font-size:13px;font-weight:600;margin-right:4px}
-.seg{display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-radius:10px;padding:3px;gap:3px}
-.seg button{height:32px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-radius:10px;padding:3px;gap:3px}
+.seg button{height:32px;border-radius:8px;font-size:12px;font-weight:600;color:var(--mute)}
 .seg button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 #q{width:100%;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 12px;font:inherit;font-size:16px}
 .status{font-size:12px;color:var(--mute)}
@@ -144,6 +144,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .lt small{font-size:11px}
 #dy-list{margin:0}
 </style>
+<style>
+.rn{padding:12px 14px 0;display:flex;flex-direction:column;gap:12px}
+.rn-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.rn-card label{font-size:13px;color:var(--mute)}
+.rn-in{display:flex;align-items:center;gap:8px}
+.rn-in input{flex:1;min-width:0;height:48px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:24px;font-weight:700;padding:0 12px;font-variant-numeric:tabular-nums}
+.rn-in input:focus{outline:2px solid var(--accent);outline-offset:0}
+.rn-in span{color:var(--mute);font-weight:600}
+.rn-in .primary{height:48px;padding:0 20px;border-radius:10px}
+.rn-del{align-self:flex-start;color:var(--sun);font-size:13px;padding:2px 0}
+.rn-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rn-tiles>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.rn-tiles small{font-size:11px;color:var(--mute)}
+.rn-tiles b{font-size:20px;font-variant-numeric:tabular-nums}
+.rn-tiles i,.rk i{font-size:11px;font-style:normal;color:var(--mute);margin-left:2px;font-weight:600}
+.rn-ctl{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.sg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:2px;gap:2px}
+.sg button{height:34px;border-radius:8px;font-size:13px;color:var(--mute);font-weight:600}
+.sg button[aria-pressed="true"]{background:var(--sel);color:var(--accent);font-weight:700}
+.rn-list{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rr{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);overflow:hidden;width:100%;text-align:left}
+.rr:last-child{border-bottom:0}
+.rbar{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.rl{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+.rl small{color:var(--mute);font-size:12px}
+.rk{position:relative;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body>
 <header class="top">
@@ -161,8 +188,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <button role="tab" data-v="month">月</button>
     <button role="tab" data-v="3day">3日</button>
     <button role="tab" data-v="day">日</button>
-    <button role="tab" data-v="agenda">予定一覧</button>
+    <button role="tab" data-v="agenda">予定</button>
     <button role="tab" data-v="diary">日記</button>
+    <button role="tab" data-v="run">ラン</button>
   </div>
   <div id="sbar" hidden><input id="q" type="search" placeholder="件名・場所・メモを検索" autocomplete="off"></div>
   <div id="status" class="status" hidden></div>
@@ -207,8 +235,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="bk-title">
     <div class="sh-head"><span style="width:60px"></span><h2 id="bk-title">バックアップ</h2><button type="button" class="ghost" id="bk-close">閉じる</button></div>
     <div class="sh-body">
-      <p class="note" style="margin:8px 0 14px">予定と日記はこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
-      <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">予定と日記を書き出す (ファイル保存)</button>
+      <p class="note" style="margin:8px 0 14px">予定・日記・ランニング記録はこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
+      <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">予定・日記・ランを書き出す (ファイル保存)</button>
       <label class="danger" style="display:grid;place-items:center;border-color:var(--accent);color:var(--accent);cursor:pointer">バックアップから読み込む<input type="file" id="bk-file" accept="application/json,.json" hidden></label>
     </div>
   </div>
@@ -301,6 +329,7 @@ const newId=()=>(self.crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().
 
 const events=new Map();
 const diary={};let dq='',dyN=30,dyDirty=false,dyTimer=null;
+const runs={};let runUnit='week',runSort='new',runN=20;
 let view='month',cur=sod(new Date()),q='',prevView='month',agendaN=60;
 const todayKey=()=>dkey(new Date());
 
@@ -310,6 +339,46 @@ const LSD='sched.diary.v1';
 function loadLocal(){
   try{const a=JSON.parse(localStorage.getItem(LS)||'[]');a.forEach(e=>{if(e&&e.id&&e.start)events.set(e.id,e)})}catch(e){}
   try{const o=JSON.parse(localStorage.getItem(LSD)||'{}');for(const k in o){if(o[k]&&typeof o[k].t==='string')diary[k]=o[k]}}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(LSR)||'{}');for(const k in o){const v=Number(o[k]);if(v>0)runs[k]=v}}catch(e){}
+}
+const LSR='sched.runs.v1';
+function mirrorRuns(){try{localStorage.setItem(LSR,JSON.stringify(runs))}catch(e){toast('記録を保存できませんでした。ブラウザの保存領域を確認してください')}}
+const f1=n=>(Math.round(n*10)/10).toFixed(1);
+const f2=n=>String(Math.round(n*100)/100);
+function runAgg(unit){
+  const m=new Map();
+  for(const [k,km] of Object.entries(runs)){
+    const d=parseD(k);let start;
+    if(unit==='day')start=d;
+    else if(unit==='week')start=addDays(d,-((d.getDay()+6)%7));
+    else start=new Date(d.getFullYear(),d.getMonth(),1);
+    const key=dkey(start),o=m.get(key)||{key,start,km:0,days:0};
+    o.km+=km;o.days++;m.set(key,o);
+  }
+  return [...m.values()];
+}
+function runLabel(o,unit){
+  const s=o.start;
+  if(unit==='day')return (s.getMonth()+1)+'/'+s.getDate()+'('+DAYS[s.getDay()]+')';
+  if(unit==='month')return s.getFullYear()+'年'+(s.getMonth()+1)+'月';
+  const e=addDays(s,6);return (s.getMonth()+1)+'/'+s.getDate()+' 〜 '+(e.getMonth()+1)+'/'+e.getDate();
+}
+function runList(){
+  const el=$('rn-agg');if(!el)return;
+  const U=[['day','日'],['week','週間'],['month','月間']],S=[['new','新しい順'],['old','古い順'],['dist','距離が多い順']];
+  let h='<div class="rn-ctl"><div class="sg" role="group" aria-label="集計の単位">'+U.map(x=>'<button type="button" data-ru="'+x[0]+'" aria-pressed="'+(runUnit===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="sg" role="group" aria-label="並べ替え">'+S.map(x=>'<button type="button" data-rs="'+x[0]+'" aria-pressed="'+(runSort===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
+  const list=runAgg(runUnit);
+  if(runSort==='new')list.sort((a,b)=>b.start-a.start);
+  else if(runSort==='old')list.sort((a,b)=>a.start-b.start);
+  else list.sort((a,b)=>b.km-a.km||b.start-a.start);
+  if(!list.length){el.innerHTML=h+'<div class="panel" style="margin:0"><div class="empty">まだ記録がありません。上の欄に距離を入れて保存してください。</div></div>';return}
+  const max=Math.max(...list.map(o=>o.km));
+  h+='<div class="rn-list">'+list.slice(0,runN).map(o=>{
+    const pct=Math.max(2,o.km/max*100),sub=runUnit==='day'?(o.start.getFullYear()+'年'):o.days+'日走った ・ 1日平均 '+f1(o.km/o.days)+' km';
+    const inner='<span class="rbar" style="width:'+pct+'%"></span><span class="rl"><b>'+runLabel(o,runUnit)+'</b><small>'+sub+'</small></span><span class="rk">'+(runUnit==='day'?f2(o.km):f1(o.km))+'<i>km</i></span>';
+    return runUnit==='day'?'<button type="button" class="rr" data-rd="'+o.key+'">'+inner+'</button>':'<div class="rr">'+inner+'</div>';
+  }).join('')+'</div>'+(list.length>runN?'<button type="button" class="morebtn" data-act="runmore">さらに表示</button>':'');
+  el.innerHTML=h;
 }
 function mirrorDiary(){try{localStorage.setItem(LSD,JSON.stringify(diary))}catch(e){toast('日記を保存できませんでした。ブラウザの保存領域を確認してください')}}
 const hasDiary=k=>!!(diary[k]&&diary[k].t.trim());
@@ -343,14 +412,14 @@ function dayTitle(d){return (d.getMonth()+1)+'月'+d.getDate()+'日('+DAYS[d.get
 function updateHeader(){
   let t='';
   if(view==='month')t=cur.getFullYear()+'年'+(cur.getMonth()+1)+'月';
-  else if(view==='day'||view==='diary')t=(cur.getFullYear()!==new Date().getFullYear()?cur.getFullYear()+'年':'')+dayTitle(cur);
+  else if(view==='day'||view==='diary'||view==='run')t=(cur.getFullYear()!==new Date().getFullYear()?cur.getFullYear()+'年':'')+dayTitle(cur);
   else if(view==='3day'){const e=addDays(cur,2);t=(cur.getMonth()+1)+'月'+cur.getDate()+'日〜'+(e.getMonth()!==cur.getMonth()?(e.getMonth()+1)+'月':'')+e.getDate()+'日'}
   else t=q?'検索結果':'予定一覧';
   $('ttl').textContent=t;
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===view)));
   $('b-prev').hidden=$('b-next').hidden=view==='agenda';
   $('b-search').classList.toggle('on',!$('sbar').hidden);
-  $('fab').hidden=view==='diary';
+  $('fab').hidden=view==='diary'||view==='run';
 }
 function chipHTML(o){const c=catOf(o.ev.cat).c;return '<span class="chip" style="--c:'+c+'">'+esc(o.ev.title)+'</span>'}
 function liHTML(o,D){
@@ -377,6 +446,7 @@ function monthHTML(){
   h+=dl.length?dl.map(o=>liHTML(o,cur)).join(''):'<div class="empty">予定はありません。右下の＋から追加できます。</div>';
   h+='</section>';
   h+='<section class="panel"><header><div><b>日記</b></div><button data-act="opendiary">'+(hasDiary(sk)?'開く':'書く')+'</button></header>'+(hasDiary(sk)?'<div class="li" style="display:block;cursor:default"><span class="dp">'+esc(diary[sk].t)+'</span></div>':'<div class="empty">この日の日記はまだありません。</div>')+'</section>';
+  h+='<section class="panel"><header><div><b>ランニング</b></div><button data-act="openrun">'+(runs[sk]!=null?'変更':'記録する')+'</button></header>'+(runs[sk]!=null?'<div class="li" style="display:block;cursor:default"><b style="font-size:20px">'+f2(runs[sk])+'</b> km</div>':'<div class="empty">この日の記録はありません。</div>')+'</section>';
   return h+'<div class="pad"></div>';
 }
 function gridHTML(n){
@@ -427,11 +497,19 @@ function diaryHTML(){
   h+='<h3 class="ah">これまでの日記</h3><div class="dy" style="padding-top:0"><input id="dy-q" type="search" placeholder="日記を検索" autocomplete="off" aria-label="日記を検索"><div id="dy-list" class="ag"></div></div><div class="pad"></div>';
   return h;
 }
+function runHTML(){
+  const k=dkey(cur),now=new Date(),wk=addDays(sod(now),-((now.getDay()+6)%7));
+  let w=0,mo=0,yr=0;
+  for(const kk in runs){const d=parseD(kk),v=runs[kk];if(d.getFullYear()===now.getFullYear()){yr+=v;if(d.getMonth()===now.getMonth())mo+=v}if(d>=wk&&d<addDays(wk,7))w+=v}
+  return '<div class="rn"><form class="rn-card" id="rn-form" novalidate><label for="rn-km">'+dayTitle(cur)+'に走った距離</label><div class="rn-in"><input id="rn-km" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.0" autocomplete="off"><span>km</span><button type="submit" class="primary">保存</button></div><p id="rn-err" class="err" role="alert" hidden></p>'+(runs[k]!=null?'<button type="button" class="rn-del" id="rn-del">この日の記録を削除</button>':'')+'</form>'
+   +'<div class="rn-tiles"><div><small>今週(月〜日)</small><b>'+f1(w)+'<i>km</i></b></div><div><small>今月</small><b>'+f1(mo)+'<i>km</i></b></div><div><small>今年</small><b>'+f1(yr)+'<i>km</i></b></div></div><div id="rn-agg"></div></div><div class="pad"></div>';
+}
 function render(keep){
   dyFlush();
   const main=$('main'),st=main.scrollTop;
   updateHeader();
-  main.innerHTML=view==='month'?monthHTML():view==='agenda'?agendaHTML():view==='diary'?diaryHTML():gridHTML(view==='day'?1:3);
+  main.innerHTML=view==='month'?monthHTML():view==='agenda'?agendaHTML():view==='diary'?diaryHTML():view==='run'?runHTML():gridHTML(view==='day'?1:3);
+  if(view==='run'){const v=runs[dkey(cur)];$('rn-km').value=v!=null?f2(v):'';runList()}
   if(view==='diary'){const ta=$('dy-text');ta.value=diary[dkey(cur)]?diary[dkey(cur)].t:'';$('dy-q').value=dq;updateCount();dyList()}
   if(view==='day'||view==='3day'){
     if(keep)main.scrollTop=st;
@@ -461,9 +539,16 @@ $('main').addEventListener('click',e=>{
   const ev=e.target.closest('[data-ev]');
   if(ev){openEditor({id:ev.dataset.ev});return}
   const act=e.target.closest('[data-act]');
+  const ru=e.target.closest('[data-ru]');
+  if(ru){runUnit=ru.dataset.ru;runN=20;runList();return}
+  const rs=e.target.closest('[data-rs]');
+  if(rs){runSort=rs.dataset.rs;runList();return}
+  const rd=e.target.closest('[data-rd]');
+  if(rd){cur=parseD(rd.dataset.rd);render(false);return}
+  if(e.target.id==='rn-del'){delete runs[dkey(cur)];mirrorRuns();render(true);toast('削除しました');return}
   const dy=e.target.closest('[data-dy]');
   if(dy){cur=parseD(dy.dataset.dy);render(false);return}
-  if(act){const a=act.dataset.act;if(a==='openday'){view='day';render(false)}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}return}
+  if(act){const a=act.dataset.act;if(a==='openday'){view='day';render(false)}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}else if(a==='openrun'){view='run';render(false)}else if(a==='runmore'){runN+=20;runList()}return}
   const mc=e.target.closest('.mc');
   if(mc){cur=parseD(mc.dataset.d);render(true);return}
   const dh=e.target.closest('[data-day]');
@@ -479,9 +564,16 @@ $('main').addEventListener('input',e=>{
   if(e.target.id==='dy-text'){dyDirty=true;updateCount();$('dy-state').textContent='入力中…';clearTimeout(dyTimer);dyTimer=setTimeout(dyFlush,700)}
   else if(e.target.id==='dy-q'){dq=e.target.value;dyList()}
 });
+$('main').addEventListener('submit',e=>{
+  if(e.target.id!=='rn-form')return;
+  e.preventDefault();
+  const v=parseFloat($('rn-km').value.replace(',','.')),err=$('rn-err');
+  if(!(v>0)||v>500){err.textContent='距離を0より大きい数字(km)で入力してください。';err.hidden=false;return}
+  runs[dkey(cur)]=Math.round(v*100)/100;mirrorRuns();render(true);toast('保存しました');
+});
 $('main').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 $('main').addEventListener('touchend',e=>{
-  if(view==='agenda'||view==='diary'||!$('sheet').hidden)return;
+  if(view==='agenda'||view==='diary'||view==='run'||!$('sheet').hidden)return;
   const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
   if(Math.abs(dx)>70&&Math.abs(dy)<40)go(dx<0?1:-1);
 },{passive:true});
@@ -566,10 +658,10 @@ function openBk(){$('bk').hidden=false}
 function closeBk(){$('bk').hidden=true}
 $('b-menu').onclick=openBk;$('bk-close').onclick=closeBk;$('bk-scrim').onclick=closeBk;
 $('bk-export').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'koudou-yotei',version:2,events:[...events.values()],diary},null,1)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'koudou-yotei',version:3,events:[...events.values()],diary,runs},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yotei-backup-'+dkey(new Date())+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast('予定'+events.size+'件、日記'+Object.keys(diary).filter(hasDiary).length+'件を書き出しました');
+  toast('予定'+events.size+'件、日記'+Object.keys(diary).filter(hasDiary).length+'件、ラン'+Object.keys(runs).length+'件を書き出しました');
 };
 $('bk-file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -578,7 +670,9 @@ $('bk-file').addEventListener('change',async e=>{
     let n=0;(arr||[]).forEach(x=>{if(x&&x.id&&x.title!=null&&x.start&&!isNaN(parseDT(String(x.start).slice(0,16)))){events.set(String(x.id),{id:String(x.id),title:String(x.title),cat:x.cat,allDay:!!x.allDay,start:String(x.start),end:String(x.end||x.start),repeat:x.repeat||'none',until:x.until||'',place:x.place||'',notes:x.notes||''});n++}});
     let m=0;
     if(j&&j.diary&&typeof j.diary==='object'){for(const k of Object.keys(j.diary)){const d=j.diary[k];if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&d&&typeof d.t==='string'&&d.t.trim()){const old=diary[k];if(!old||String(d.u||'')>String(old.u||'')){diary[k]={t:d.t,u:String(d.u||new Date().toISOString())};m++}}}mirrorDiary()}
-    mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件を読み込みました');
+    let r=0;
+    if(j&&j.runs&&typeof j.runs==='object'){for(const k of Object.keys(j.runs)){const v=Number(j.runs[k]);if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&v>0&&v<=500){runs[k]=Math.round(v*100)/100;r++}}mirrorRuns()}
+    mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件、ラン'+r+'件を読み込みました');
   }catch(err){toast('読み込めませんでした。バックアップファイルを選んでください')}
 });
 // ===== 起動 =====
