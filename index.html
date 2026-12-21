@@ -282,6 +282,20 @@ body[data-sec=book] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=
 .rr.sel{outline:2px solid var(--accent);outline-offset:-2px}
 .bkf{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:12px;padding:3px 4px 3px 12px;font-size:13px;margin:0 0 8px;width:fit-content}
 .bkf button{color:var(--accent);font-weight:700;padding:4px 8px}
+.wx{margin:12px 12px 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 6px 10px}
+.wx-h{display:flex;align-items:center;justify-content:space-between;padding:0 8px 6px;font-size:13px}
+.wx-h button{color:var(--accent);font-weight:700;font-size:12px;padding:4px 6px}
+.wx-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.wxd{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0;border-radius:10px;min-width:0}
+.wxd.today{background:var(--sel)}
+.wxd .d{font-size:12px;font-weight:700}
+.wxd .d.su{color:var(--sun)}.wxd .d.sa{color:var(--sat)}
+.wxd .n{font-size:10px;color:var(--mute)}
+.wxd .i{font-size:26px;line-height:34px}
+.wxd .hi{font-size:15px;font-weight:700;color:#d92d20;font-variant-numeric:tabular-nums}
+.wxd .lo{font-size:14px;font-weight:700;color:#1f6fd0;font-variant-numeric:tabular-nums}
+.wxd .p{font-size:10px;color:#1f6fd0;height:13px}
+.wx-m{padding:10px 8px;color:var(--mute);font-size:13px}
 </style>
 </head>
 <body data-sec="cal">
@@ -743,6 +757,7 @@ function monthHTML(){
   }
   h+='</div>';
   const dl=by[sk]||[],hn=holName(sk);
+  h+='<section class="wx" id="wx">'+wxHTML()+'</section>';
   h+='<section class="panel"><header><div><b>'+dayTitle(cur)+'</b>'+(hn?'<small>'+hn+'</small>':'')+'</div><span class="hb"><button data-act="openday">日で開く</button><button data-act="openweek">週間で開く</button></span></header>';
   h+=dl.length?dl.map(o=>liHTML(o,cur)).join(''):'<div class="empty">予定はありません。右下の＋から追加できます。</div>';
   h+='</section>';
@@ -751,6 +766,58 @@ function monthHTML(){
   h+='<section class="panel"><header><div><b>日記</b></div><button data-act="opendiary">'+(hasDiary(sk)?'開く':'書く')+'</button></header>'+(hasDiary(sk)?'<div class="li" style="display:block;cursor:default"><span class="dp">'+esc(diary[sk].t)+'</span></div>':'<div class="empty">この日の日記はまだありません。</div>')+'</section>';
   h+='<section class="panel"><header><div><b>ランニング</b></div><button data-act="openrun">'+(runs[sk]!=null?'変更':'記録する')+'</button></header>'+(runs[sk]!=null?'<div class="li" style="display:block;cursor:default"><b style="font-size:20px">'+f2(runs[sk])+'</b> km</div>':'<div class="empty">この日の記録はありません。</div>')+'</section>';
   return h+'<div class="pad"></div>';
+}
+// ===== 天気 (Open-Meteo / 無料・登録不要) =====
+const LSW='sched.wx.v1',LSL='sched.loc.v1';
+let wx=null,wxBusy=false,wxErr=false;
+let loc={lat:35.6895,lon:139.6917,name:'東京'};
+try{const o=JSON.parse(localStorage.getItem(LSL)||'null');if(o&&isFinite(o.lat)&&isFinite(o.lon))loc=o}catch(e){}
+try{const o=JSON.parse(localStorage.getItem(LSW)||'null');if(o&&o.daily&&Array.isArray(o.daily.time))wx=o}catch(e){}
+function wxIcon(c){
+  if(c===0)return ['☀️','晴れ'];if(c===1)return ['🌤️','晴れ時々くもり'];if(c===2)return ['⛅','くもり時々晴れ'];if(c===3)return ['☁️','くもり'];
+  if(c===45||c===48)return ['🌫️','霧'];if(c>=51&&c<=57)return ['🌦️','小雨'];if(c>=61&&c<=67)return ['🌧️','雨'];
+  if((c>=71&&c<=77)||c===85||c===86)return ['❄️','雪'];if(c>=80&&c<=82)return ['🌧️','にわか雨'];if(c>=95)return ['⛈️','雷雨'];return ['☁️','くもり'];
+}
+function wxDays(){
+  if(!wx)return [];
+  const tk=todayKey(),d=wx.daily,out=[];
+  d.time.forEach((t,i)=>{if(t>=tk&&out.length<7)out.push({t,c:d.weather_code[i],hi:d.temperature_2m_max[i],lo:d.temperature_2m_min[i],p:d.precipitation_probability_max?d.precipitation_probability_max[i]:null})});
+  return out;
+}
+function wxHTML(){
+  const days=wxDays();
+  let h='<div class="wx-h"><b>今後1週間の天気 <small style="color:var(--mute);font-weight:500">'+esc(loc.name)+'</small></b><button type="button" data-act="wxloc">現在地にする</button></div>';
+  if(!days.length)return h+'<div class="wx-m">'+(wxErr?'天気を取得できませんでした。ネットにつながると表示されます。':'天気を読み込み中…')+'</div>';
+  h+='<div class="wx-g">'+days.map((x,i)=>{
+    const d=parseD(x.t),ic=wxIcon(x.c),dow=d.getDay(),r=v=>v==null||isNaN(v)?'-':Math.round(v);
+    return '<div class="wxd'+(i===0?' today':'')+'" title="'+ic[1]+'"><span class="d '+(HOL[x.t]||dow===0?'su':dow===6?'sa':'')+'">'+(i===0?'今日':DAYS[dow])+'</span><span class="n">'+(d.getMonth()+1)+'/'+d.getDate()+'</span><span class="i" role="img" aria-label="'+ic[1]+'">'+ic[0]+'</span><span class="hi">'+r(x.hi)+'°</span><span class="lo">'+r(x.lo)+'°</span><span class="p">'+(x.p!=null?x.p+'%':'')+'</span></div>';
+  }).join('')+'</div>';
+  return h;
+}
+function wxPaint(){const el=$('wx');if(el)el.innerHTML=wxHTML()}
+async function wxFetch(force){
+  const fresh=wx&&wx.lat===loc.lat&&wx.lon===loc.lon&&Date.now()-wx.at<36e5&&wxDays().length>=7;
+  if(wxBusy||(!force&&fresh))return;
+  wxBusy=true;
+  try{
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=7&_='+Date.now(),{signal:ac.signal});
+    clearTimeout(tm);
+    const j=await r.json();
+    if(!j||!j.daily||!Array.isArray(j.daily.time))throw 0;
+    wx={lat:loc.lat,lon:loc.lon,at:Date.now(),daily:j.daily};wxErr=false;
+    try{localStorage.setItem(LSW,JSON.stringify(wx))}catch(e){}
+  }catch(e){wxErr=true}
+  wxBusy=false;wxPaint();
+}
+function wxLocate(){
+  if(!navigator.geolocation){toast('この端末では現在地を使えません');return}
+  toast('現在地を確認しています…');
+  navigator.geolocation.getCurrentPosition(p=>{
+    loc={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'現在地'};
+    try{localStorage.setItem(LSL,JSON.stringify(loc))}catch(e){}
+    wx=null;wxPaint();wxFetch(true);
+  },()=>toast('現在地を取得できませんでした。位置情報の許可を確認してください'),{timeout:10000,maximumAge:6e5});
 }
 function weekStart(d){return addDays(sod(d),-((d.getDay()+6)%7))}
 function weekHTML(){
@@ -824,6 +891,7 @@ function render(keep){
   if(view==='diary'){const ta=$('dy-text');ta.value=diary[dkey(cur)]?diary[dkey(cur)].t:'';$('dy-q').value=dq;updateCount();dyList()}
   if(view==='day'&&!keep){const now=new Date(),isT=dkey(cur)===dkey(now);main.scrollTop=Math.max(0,(isT?now.getHours()-1:7)*HH)}
   else main.scrollTop=keep?st:0;
+  if(view==='month')wxFetch(false);
   if(view==='book'){$('bk-date').value=dkey(new Date());bookList()}
   if(view==='todo'&&focusLid){const f=$('td-new');if(f)f.focus({preventScroll:true});focusLid=null}
 }
@@ -876,7 +944,7 @@ $('main').addEventListener('click',e=>{
   if(e.target.id==='rn-del'){delete runs[dkey(cur)];mirrorRuns();render(true);toast('削除しました');return}
   const dy=e.target.closest('[data-dy]');
   if(dy){cur=parseD(dy.dataset.dy);render(false);return}
-  if(act){const a=act.dataset.act;if(a==='openweek'){view='week';render(false)}else if(a==='opentodo'){view='todo';render(false)}else if(a==='openday'){view='day';render(false)}else if(a==='tdshow'){tdShow=!tdShow;try{localStorage.setItem('sched.tdshow',tdShow?'1':'0')}catch(e){}render(true)}else if(a==='tdclear'){clearDone(act)}else if(a==='bkclear'){bkSel='';bookList()}else if(a==='bkmore'){bkN+=30;bookList()}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}else if(a==='openrun'){view='run';render(false)}else if(a==='runmore'){runN+=20;runList()}return}
+  if(act){const a=act.dataset.act;if(a==='openweek'){view='week';render(false)}else if(a==='opentodo'){view='todo';render(false)}else if(a==='openday'){view='day';render(false)}else if(a==='wxloc'){wxLocate()}else if(a==='tdshow'){tdShow=!tdShow;try{localStorage.setItem('sched.tdshow',tdShow?'1':'0')}catch(e){}render(true)}else if(a==='tdclear'){clearDone(act)}else if(a==='bkclear'){bkSel='';bookList()}else if(a==='bkmore'){bkN+=30;bookList()}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}else if(a==='openrun'){view='run';render(false)}else if(a==='runmore'){runN+=20;runList()}return}
   const mc=e.target.closest('.mc');
   if(mc){cur=parseD(mc.dataset.d);render(true);return}
   const col=e.target.closest('.col');
