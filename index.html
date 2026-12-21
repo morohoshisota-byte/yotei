@@ -19,6 +19,7 @@ body[data-sec=cal]{--accent:#1f7ae0;--sel:#dcebfb}
 body[data-sec=todo]{--accent:#b85d0c;--sel:#fdebd2}
 body[data-sec=diary]{--accent:#cf4a37;--sel:#fde3dd}
 body[data-sec=run]{--accent:#17864f;--sel:#d9f3e4}
+body[data-sec=book]{--accent:#7a4fc2;--sel:#ece3fa}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -212,8 +213,9 @@ body[data-sec=cal] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%
 body[data-sec=todo] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22390%22%20height=%22844%22%20viewBox=%220%200%20390%20844%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22wall%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff8dc%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffe6a0%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22wood%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e2ab6d%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b98042%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22win%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%238fd3ff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e3f5ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22390%22%20height=%22844%22%20fill=%22url(%23wall)%22/%3E%3Crect%20x=%220%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%2230%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%2260%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%2290%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22120%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22150%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22180%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22210%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22240%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22270%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22300%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22330%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Crect%20x=%22360%22%20y=%220%22%20width=%2214%22%20height=%22700%22%20fill=%22%23fff%22%20opacity=%22.22%22/%3E%3Cg%20transform=%22translate(24,70)%22%3E%3Cpath%20d=%22M0%20190V64a62%2062%200%200%201%20124%200V190z%22%20fill=%22url(%23win)%22%20stroke=%22%23fffdf4%22%20stroke-width=%228%22/%3E%3Cpath%20d=%22M62%202V190M0%20104H124%22%20stroke=%22%23fffdf4%22%20stroke-width=%225%22/%3E%3Cg%20fill=%22%23fff%22%20opacity=%220.9%22%3E%3Cellipse%20cx=%2240%22%20cy=%2260%22%20rx=%2227.0%22%20ry=%227.65%22/%3E%3Ccircle%20cx=%2230.1%22%20cy=%2255.05%22%20r=%229.0%22/%3E%3Ccircle%20cx=%2242.7%22%20cy=%2251.0%22%20r=%2211.700000000000001%22/%3E%3Ccircle%20cx=%2255.3%22%20cy=%2256.4%22%20r=%228.1%22/%3E%3C/g%3E%3Cg%20fill=%22%23fff%22%20opacity=%220.8%22%3E%3Cellipse%20cx=%2290%22%20cy=%22120%22%20rx=%2224.0%22%20ry=%226.800000000000001%22/%3E%3Ccircle%20cx=%2281.2%22%20cy=%22115.6%22%20r=%228.0%22/%3E%3Ccircle%20cx=%2292.4%22%20cy=%22112.0%22%20r=%2210.4%22/%3E%3Ccircle%20cx=%22103.6%22%20cy=%22116.8%22%20r=%227.2%22/%3E%3C/g%3E%3C/g%3E%3Cellipse%20cx=%2236%22%20cy=%22270%22%20rx=%2214%22%20ry=%2242%22%20fill=%22%2358b56b%22%20transform=%22rotate(-40%2036%20300)%22/%3E%3Cellipse%20cx=%2270%22%20cy=%22252%22%20rx=%2214%22%20ry=%2242%22%20fill=%22%233f9e58%22%20transform=%22rotate(-8%2070%20282)%22/%3E%3Cellipse%20cx=%22104%22%20cy=%22266%22%20rx=%2214%22%20ry=%2242%22%20fill=%22%236cc47c%22%20transform=%22rotate(30%20104%20296)%22/%3E%3Cellipse%20cx=%2254%22%20cy=%22232%22%20rx=%2214%22%20ry=%2242%22%20fill=%22%234aad60%22%20transform=%22rotate(-24%2054%20262)%22/%3E%3Cellipse%20cx=%2288%22%20cy=%22228%22%20rx=%2214%22%20ry=%2242%22%20fill=%22%235dbb70%22%20transform=%22rotate(12%2088%20258)%22/%3E%3Cpath%20d=%22M18%20300h104l-10%2046a8%208%200%200%201-8%206H36a8%208%200%200%201-8-6z%22%20fill=%22%23e9805e%22/%3E%3Cg%20transform=%22rotate(-5%20288%20135)%22%3E%3Crect%20x=%22222%22%20y=%2292%22%20width=%22132%22%20height=%2286%22%20rx=%2210%22%20fill=%22%23fff%22%20opacity=%22.93%22/%3E%3Crect%20x=%22222%22%20y=%2292%22%20width=%22132%22%20height=%2220%22%20rx=%2210%22%20fill=%22%236fb8ff%22/%3E%3Crect%20x=%22222%22%20y=%22102%22%20width=%22132%22%20height=%2210%22%20fill=%22%236fb8ff%22/%3E%3Ccircle%20cx=%22238%22%20cy=%22136%22%20r=%227%22%20fill=%22none%22%20stroke=%22%236fb8ff%22%20stroke-width=%222.4%22/%3E%3Cpath%20d=%22M234%20136%20l3%203%206%20-7%22%20stroke=%22%236fb8ff%22%20stroke-width=%222.4%22%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%22254%22%20y=%22130%22%20width=%2282%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23cfd8e3%22/%3E%3Crect%20x=%22254%22%20y=%22145%22%20width=%2256%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23e1e7ee%22/%3E%3Crect%20x=%22236%22%20y=%22156%22%20width=%2238%22%20height=%2214%22%20rx=%225%22%20fill=%22%23d7ebff%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(4%20302%20239)%22%3E%3Crect%20x=%22236%22%20y=%22196%22%20width=%22132%22%20height=%2286%22%20rx=%2210%22%20fill=%22%23fff%22%20opacity=%22.93%22/%3E%3Crect%20x=%22236%22%20y=%22196%22%20width=%22132%22%20height=%2220%22%20rx=%2210%22%20fill=%22%23ff9fb1%22/%3E%3Crect%20x=%22236%22%20y=%22206%22%20width=%22132%22%20height=%2210%22%20fill=%22%23ff9fb1%22/%3E%3Ccircle%20cx=%22252%22%20cy=%22240%22%20r=%227%22%20fill=%22none%22%20stroke=%22%23ff9fb1%22%20stroke-width=%222.4%22/%3E%3Cpath%20d=%22M248%20240%20l3%203%206%20-7%22%20stroke=%22%23ff9fb1%22%20stroke-width=%222.4%22%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%22268%22%20y=%22234%22%20width=%2282%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23cfd8e3%22/%3E%3Crect%20x=%22268%22%20y=%22249%22%20width=%2256%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23e1e7ee%22/%3E%3Crect%20x=%22250%22%20y=%22260%22%20width=%2238%22%20height=%2214%22%20rx=%225%22%20fill=%22%23ffe0e6%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-3%20280%20343)%22%3E%3Crect%20x=%22214%22%20y=%22300%22%20width=%22132%22%20height=%2286%22%20rx=%2210%22%20fill=%22%23fff%22%20opacity=%22.93%22/%3E%3Crect%20x=%22214%22%20y=%22300%22%20width=%22132%22%20height=%2220%22%20rx=%2210%22%20fill=%22%236fd0a0%22/%3E%3Crect%20x=%22214%22%20y=%22310%22%20width=%22132%22%20height=%2210%22%20fill=%22%236fd0a0%22/%3E%3Ccircle%20cx=%22230%22%20cy=%22344%22%20r=%227%22%20fill=%22none%22%20stroke=%22%236fd0a0%22%20stroke-width=%222.4%22/%3E%3Cpath%20d=%22M226%20344%20l3%203%206%20-7%22%20stroke=%22%236fd0a0%22%20stroke-width=%222.4%22%20fill=%22none%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Crect%20x=%22246%22%20y=%22338%22%20width=%2282%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23cfd8e3%22/%3E%3Crect%20x=%22246%22%20y=%22353%22%20width=%2256%22%20height=%227%22%20rx=%223.5%22%20fill=%22%23e1e7ee%22/%3E%3Crect%20x=%22228%22%20y=%22364%22%20width=%2238%22%20height=%2214%22%20rx=%225%22%20fill=%22%23d9f5e7%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%22690%22%20width=%22390%22%20height=%22154%22%20fill=%22url(%23wood)%22/%3E%3Crect%20x=%220%22%20y=%22690%22%20width=%22390%22%20height=%228%22%20fill=%22%23f3c88f%22/%3E%3Cpath%20d=%22M0%20745%20H390%22%20stroke=%22%23a9733a%22%20stroke-width=%222%22%20opacity=%22.35%22/%3E%3Cpath%20d=%22M0%20800%20H390%22%20stroke=%22%23a9733a%22%20stroke-width=%222%22%20opacity=%22.35%22/%3E%3Cpath%20d=%22M70%20698%20V744%22%20stroke=%22%23a9733a%22%20stroke-width=%221.6%22%20opacity=%22.22%22/%3E%3Cpath%20d=%22M190%20698%20V744%22%20stroke=%22%23a9733a%22%20stroke-width=%221.6%22%20opacity=%22.22%22/%3E%3Cpath%20d=%22M300%20698%20V744%22%20stroke=%22%23a9733a%22%20stroke-width=%221.6%22%20opacity=%22.22%22/%3E%3Cpath%20d=%22M350%20698%20V744%22%20stroke=%22%23a9733a%22%20stroke-width=%221.6%22%20opacity=%22.22%22/%3E%3Cg%20transform=%22translate(262,648)%22%3E%3Cellipse%20cx=%2240%22%20cy=%2250%22%20rx=%2246%22%20ry=%229%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M8%2016h64l-6%2030a14%2010%200%200%201-14%208H28a14%2010%200%200%201-14-8z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M72%2022c16-2%2016%2022-4%2022%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%2240%22%20cy=%2216%22%20rx=%2232%22%20ry=%226%22%20fill=%22%23b5764a%22/%3E%3Cpath%20d=%22M28%204c-6-10%206-12%200-22M44%204c-6-10%206-12%200-22%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20fill=%22none%22%20opacity=%22.7%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E")}
 body[data-sec=diary] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22390%22%20height=%22844%22%20viewBox=%220%200%20390%20844%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22sk%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23ffd9a8%22/%3E%3Cstop%20offset=%22.38%22%20stop-color=%22%23ffb784%22/%3E%3Cstop%20offset=%22.62%22%20stop-color=%22%23ff9c8f%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffd0b8%22/%3E%3C/linearGradient%3E%3CradialGradient%20id=%22sun%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff6c4%22/%3E%3Cstop%20offset=%22.25%22%20stop-color=%22%23ffe08a%22%20stop-opacity=%22.95%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23ffb070%22%20stop-opacity=%220%22/%3E%3C/radialGradient%3E%3ClinearGradient%20id=%22sea%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%2378c2da%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%233f95b9%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22sand%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f9e5c0%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23eecb96%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22390%22%20height=%22844%22%20fill=%22url(%23sk)%22/%3E%3Ccircle%20cx=%22215%22%20cy=%22468%22%20r=%22230%22%20fill=%22url(%23sun)%22/%3E%3Ccircle%20cx=%22215%22%20cy=%22470%22%20r=%2240%22%20fill=%22%23fff4bf%22/%3E%3Cellipse%20cx=%22105%22%20cy=%22200%22%20rx=%2285%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%220.45%22/%3E%3Cellipse%20cx=%22295%22%20cy=%22250%22%20rx=%2295%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%220.4%22/%3E%3Cellipse%20cx=%22170%22%20cy=%22330%22%20rx=%22110%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%220.35%22/%3E%3Cellipse%20cx=%22305%22%20cy=%22150%22%20rx=%2275%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%220.4%22/%3E%3Cellipse%20cx=%2270%22%20cy=%22420%22%20rx=%2260%22%20ry=%226%22%20fill=%22%23fff%22%20opacity=%220.3%22/%3E%3Crect%20x=%220%22%20y=%22472%22%20width=%22390%22%20height=%22190%22%20fill=%22url(%23sea)%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22480%22%20rx=%2270%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.7%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22494%22%20rx=%2256%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.6%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22508%22%20rx=%2244%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.5%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22522%22%20rx=%2234%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.45%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22536%22%20rx=%2226%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.4%22/%3E%3Cellipse%20cx=%22215%22%20cy=%22550%22%20rx=%2218%22%20ry=%223%22%20fill=%22%23fff0b5%22%20opacity=%220.3%22/%3E%3Cpath%20d=%22M126%20511%20q23%20-5%2046%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M28%20574%20q17%20-5%2035%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M23%20569%20q11%20-5%2021%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M169%20497%20q12%20-5%2024%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M166%20622%20q12%20-5%2025%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M87%20589%20q29%20-5%2058%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M225%20551%20q30%20-5%2059%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M18%20627%20q16%20-5%2032%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M56%20505%20q16%20-5%2032%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M318%20516%20q22%20-5%2043%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M249%20547%20q21%20-5%2042%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M24%20496%20q14%20-5%2028%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M265%20556%20q16%20-5%2033%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M228%20560%20q16%20-5%2032%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M310%20601%20q15%20-5%2030%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M224%20572%20q28%20-5%2055%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M284%20533%20q30%20-5%2059%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M46%20555%20q25%20-5%2050%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M59%20566%20q11%20-5%2022%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M261%20611%20q21%20-5%2043%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M341%20537%20q24%20-5%2048%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M232%20581%20q19%20-5%2038%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M328%20641%20q19%20-5%2039%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M259%20496%20q24%20-5%2048%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M252%20649%20q26%20-5%2053%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M111%20549%20q23%20-5%2047%200%22%20stroke=%22%23fff%22%20stroke-width=%221.6%22%20fill=%22none%22%20opacity=%22.45%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M0%20640%20C90%20622%20170%20650%20260%20632%20S360%20628%20390%20636%20V844%20H0Z%22%20fill=%22url(%23sand)%22/%3E%3Cpath%20d=%22M0%20640%20C90%20622%20170%20650%20260%20632%20S360%20628%20390%20636%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%225%22%20opacity=%22.85%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%229%22%20cy=%22748%22%20r=%221.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2246%22%20cy=%22680%22%20r=%221.7%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2250%22%20cy=%22712%22%20r=%221.3%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22340%22%20cy=%22684%22%20r=%221.3%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22214%22%20cy=%22820%22%20r=%221.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22337%22%20cy=%22717%22%20r=%221.3%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22140%22%20cy=%22820%22%20r=%221.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2259%22%20cy=%22700%22%20r=%221.1%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2291%22%20cy=%22752%22%20r=%221.5%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22102%22%20cy=%22671%22%20r=%221.3%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22144%22%20cy=%22766%22%20r=%221.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22269%22%20cy=%22758%22%20r=%221.5%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22264%22%20cy=%22679%22%20r=%221.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22304%22%20cy=%22819%22%20r=%221.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22153%22%20cy=%22738%22%20r=%220.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22247%22%20cy=%22681%22%20r=%220.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2281%22%20cy=%22698%22%20r=%221.2%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2221%22%20cy=%22670%22%20r=%221.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2240%22%20cy=%22732%22%20r=%220.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22341%22%20cy=%22774%22%20r=%221.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2298%22%20cy=%22729%22%20r=%221.2%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2248%22%20cy=%22814%22%20r=%222.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22182%22%20cy=%22752%22%20r=%220.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2240%22%20cy=%22728%22%20r=%221.1%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22323%22%20cy=%22697%22%20r=%220.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22371%22%20cy=%22760%22%20r=%221.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22212%22%20cy=%22675%22%20r=%221.4%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22382%22%20cy=%22817%22%20r=%221.6%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22102%22%20cy=%22732%22%20r=%221.0%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22301%22%20cy=%22761%22%20r=%221.7%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22129%22%20cy=%22708%22%20r=%221.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22384%22%20cy=%22815%22%20r=%221.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22319%22%20cy=%22796%22%20r=%221.1%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22202%22%20cy=%22730%22%20r=%220.8%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2211%22%20cy=%22718%22%20r=%221.1%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22270%22%20cy=%22833%22%20r=%221.3%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22365%22%20cy=%22838%22%20r=%221.9%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22142%22%20cy=%22707%22%20r=%221.1%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2277%22%20cy=%22705%22%20r=%221.5%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%22351%22%20cy=%22813%22%20r=%221.4%22%20fill=%22%23d8b27a%22%20opacity=%22.35%22/%3E%3Cg%20stroke=%22%23fff%22%20stroke-linecap=%22round%22%20opacity=%22.5%22%3E%3Cpath%20d=%22M195%200V660%22%20stroke-width=%225%22/%3E%3Cpath%20d=%22M0%20110H390%22%20stroke-width=%223%22/%3E%3Cpath%20d=%22M0%20660H390%22%20stroke-width=%225%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%220%22%20width=%22390%22%20height=%2214%22%20fill=%22%23c08a58%22%20opacity=%22.55%22/%3E%3C/svg%3E")}
 body[data-sec=run] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22390%22%20height=%22844%22%20viewBox=%220%200%20390%20844%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22sk%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%235dc6ff%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%23b7e6ff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23eaf8ff%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22tr%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23f4a27a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23e5653f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22390%22%20height=%22844%22%20fill=%22url(%23sk)%22/%3E%3Cg%20fill=%22%23fff%22%20opacity=%220.92%22%3E%3Cellipse%20cx=%2280%22%20cy=%22120%22%20rx=%2260.0%22%20ry=%2217.0%22/%3E%3Ccircle%20cx=%2258.0%22%20cy=%22109.0%22%20r=%2220.0%22/%3E%3Ccircle%20cx=%2286.0%22%20cy=%22100.0%22%20r=%2226.0%22/%3E%3Ccircle%20cx=%22114.0%22%20cy=%22112.0%22%20r=%2218.0%22/%3E%3C/g%3E%3Cg%20fill=%22%23fff%22%20opacity=%220.88%22%3E%3Cellipse%20cx=%22300%22%20cy=%22200%22%20rx=%2254.0%22%20ry=%2215.3%22/%3E%3Ccircle%20cx=%22280.2%22%20cy=%22190.1%22%20r=%2218.0%22/%3E%3Ccircle%20cx=%22305.4%22%20cy=%22182.0%22%20r=%2223.400000000000002%22/%3E%3Ccircle%20cx=%22330.6%22%20cy=%22192.8%22%20r=%2216.2%22/%3E%3C/g%3E%3Cg%20fill=%22%23fff%22%20opacity=%220.8%22%3E%3Cellipse%20cx=%22190%22%20cy=%22300%22%20rx=%2272.0%22%20ry=%2220.4%22/%3E%3Ccircle%20cx=%22163.6%22%20cy=%22286.8%22%20r=%2224.0%22/%3E%3Ccircle%20cx=%22197.2%22%20cy=%22276.0%22%20r=%2231.2%22/%3E%3Ccircle%20cx=%22230.8%22%20cy=%22290.4%22%20r=%2221.599999999999998%22/%3E%3C/g%3E%3Ccircle%20cx=%2220%22%20cy=%22470%22%20r=%2270%22%20fill=%22%2346ad66%22/%3E%3Ccircle%20cx=%2280%22%20cy=%22455%22%20r=%2256%22%20fill=%22%235cc27a%22/%3E%3Ccircle%20cx=%22-10%22%20cy=%22420%22%20r=%2260%22%20fill=%22%233a9a58%22/%3E%3Ccircle%20cx=%22330%22%20cy=%22462%22%20r=%2264%22%20fill=%22%2347ae68%22/%3E%3Ccircle%20cx=%22385%22%20cy=%22430%22%20r=%2260%22%20fill=%22%233a9a58%22/%3E%3Ccircle%20cx=%22280%22%20cy=%22478%22%20r=%2250%22%20fill=%22%2362c880%22/%3E%3Ccircle%20cx=%22130%22%20cy=%22478%22%20r=%2244%22%20fill=%22%2352b873%22/%3E%3Cg%20transform=%22translate(60%20440)%22%3E%3Cg%20fill=%22%23ff4d4f%22%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(0)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(72)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(144)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(216)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle%20r=%222.4%22%20fill=%22%23ffd166%22/%3E%3C/g%3E%3Cg%20transform=%22translate(110%20462)%22%3E%3Cg%20fill=%22%23ff4d4f%22%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(0)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(72)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(144)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(216)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle%20r=%222.4%22%20fill=%22%23ffd166%22/%3E%3C/g%3E%3Cg%20transform=%22translate(330%20448)%22%3E%3Cg%20fill=%22%23ff4d4f%22%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(0)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(72)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(144)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(216)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle%20r=%222.4%22%20fill=%22%23ffd166%22/%3E%3C/g%3E%3Cg%20transform=%22translate(300%20476)%22%3E%3Cg%20fill=%22%23ff4d4f%22%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(0)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(72)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(144)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(216)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle%20r=%222.4%22%20fill=%22%23ffd166%22/%3E%3C/g%3E%3Cg%20transform=%22translate(14%20420)%22%3E%3Cg%20fill=%22%23ff4d4f%22%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(0)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(72)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(144)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(216)%22/%3E%3Cellipse%20cx=%220%22%20cy=%22-6%22%20rx=%224.5%22%20ry=%227%22%20transform=%22rotate(288)%22/%3E%3C/g%3E%3Ccircle%20r=%222.4%22%20fill=%22%23ffd166%22/%3E%3C/g%3E%3Cpath%20d=%22M-420%20844%20L195%20484%20L810%20844Z%22%20fill=%22url(%23tr)%22/%3E%3Cpath%20d=%22M195%20484%20L-213%20844%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20opacity=%22.92%22/%3E%3Cpath%20d=%22M195%20484%20L-9%20844%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20opacity=%22.92%22/%3E%3Cpath%20d=%22M195%20484%20L195%20844%22%20stroke=%22%23fff%22%20stroke-width=%224%22%20opacity=%22.92%22/%3E%3Cpath%20d=%22M195%20484%20L399%20844%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20opacity=%22.92%22/%3E%3Cpath%20d=%22M195%20484%20L603%20844%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20opacity=%22.92%22/%3E%3Cpath%20d=%22M96%20560%20H293%22%20stroke=%22%23fff%22%20stroke-width=%222%22%20opacity=%22.25%22/%3E%3Cpath%20d=%22M-20%20650%20H410%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20opacity=%22.25%22/%3E%3Cpath%20d=%22M-163%20760%20H553%22%20stroke=%22%23fff%22%20stroke-width=%225%22%20opacity=%22.25%22/%3E%3Cg%20stroke=%22%2317366b%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%20fill=%22none%22%20stroke-width=%2211%22%20transform=%22translate(206%20612)%20scale(1.15)%22%3E%3Ccircle%20cx=%2230%22%20cy=%22-86%22%20r=%2210%22%20fill=%22%2317366b%22%20stroke=%22none%22/%3E%3Cpath%20d=%22M26%20-70%20L10%20-26%22/%3E%3Cpath%20d=%22M10%20-26%20L38%20-8%20L34%2028%22/%3E%3Cpath%20d=%22M10%20-26%20L-12%20-4%20L-38%206%22/%3E%3Cpath%20d=%22M24%20-60%20L46%20-48%20L44%20-26%22/%3E%3Cpath%20d=%22M22%20-58%20L-4%20-50%20L-14%20-70%22/%3E%3C/g%3E%3Cpath%20d=%22M120%20560%20H168%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20opacity=%22.7%22/%3E%3Cpath%20d=%22M100%20584%20H160%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20opacity=%22.7%22/%3E%3Cpath%20d=%22M124%20608%20H176%22%20stroke=%22%23fff%22%20stroke-width=%223%22%20stroke-linecap=%22round%22%20opacity=%22.7%22/%3E%3C/svg%3E")}
+body[data-sec=book] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22390%22%20height=%22844%22%20viewBox=%220%200%20390%20844%22%20preserveAspectRatio=%22xMidYMid%20slice%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22w%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23efe6ff%22/%3E%3Cstop%20offset=%22.6%22%20stop-color=%22%23fdf1f6%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23fff4e0%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22wd%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23d9a066%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23b57a43%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22390%22%20height=%22844%22%20fill=%22url(%23w)%22/%3E%3Cg%20transform=%22rotate(0%202%20300)%22%3E%3Crect%20x=%22-6%22%20y=%22238%22%20width=%2216%22%20height=%2262%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22-6%22%20y=%22250%22%20width=%2216%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22-6%22%20y=%22260%22%20width=%2216%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%2026%20300)%22%3E%3Crect%20x=%2213%22%20y=%22214%22%20width=%2226%22%20height=%2286%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%2213%22%20y=%22226%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2213%22%20y=%22236%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%2047%20300)%22%3E%3Crect%20x=%2240%22%20y=%22211%22%20width=%2215%22%20height=%2289%22%20rx=%222%22%20fill=%22%23ef6f6c%22/%3E%3Crect%20x=%2240%22%20y=%22223%22%20width=%2215%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2240%22%20y=%22233%22%20width=%2215%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%2069%20300)%22%3E%3Crect%20x=%2258%22%20y=%22242%22%20width=%2223%22%20height=%2258%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%2258%22%20y=%22254%22%20width=%2223%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2258%22%20y=%22264%22%20width=%2223%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%2093%20300)%22%3E%3Crect%20x=%2282%22%20y=%22236%22%20width=%2223%22%20height=%2264%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%2282%22%20y=%22248%22%20width=%2223%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2282%22%20y=%22258%22%20width=%2223%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20112%20300)%22%3E%3Crect%20x=%22105%22%20y=%22208%22%20width=%2214%22%20height=%2292%22%20rx=%222%22%20fill=%22%23ef6f6c%22/%3E%3Crect%20x=%22105%22%20y=%22220%22%20width=%2214%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22105%22%20y=%22230%22%20width=%2214%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20130%20300)%22%3E%3Crect%20x=%22120%22%20y=%22241%22%20width=%2220%22%20height=%2259%22%20rx=%222%22%20fill=%22%235aa9e6%22/%3E%3Crect%20x=%22120%22%20y=%22253%22%20width=%2220%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22120%22%20y=%22263%22%20width=%2220%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20154%20300)%22%3E%3Crect%20x=%22143%22%20y=%22228%22%20width=%2222%22%20height=%2272%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22143%22%20y=%22240%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22143%22%20y=%22250%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20179%20300)%22%3E%3Crect%20x=%22166%22%20y=%22213%22%20width=%2226%22%20height=%2287%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22166%22%20y=%22225%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22166%22%20y=%22235%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20206%20300)%22%3E%3Crect%20x=%22195%22%20y=%22236%22%20width=%2222%22%20height=%2264%22%20rx=%222%22%20fill=%22%236cc4a1%22/%3E%3Crect%20x=%22195%22%20y=%22248%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22195%22%20y=%22258%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-8%20229%20300)%22%3E%3Crect%20x=%22217%22%20y=%22221%22%20width=%2225%22%20height=%2279%22%20rx=%222%22%20fill=%22%237bc86c%22/%3E%3Crect%20x=%22217%22%20y=%22233%22%20width=%2225%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22217%22%20y=%22243%22%20width=%2225%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20264%20300)%22%3E%3Crect%20x=%22252%22%20y=%22230%22%20width=%2224%22%20height=%2270%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22252%22%20y=%22242%22%20width=%2224%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22252%22%20y=%22252%22%20width=%2224%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20290%20300)%22%3E%3Crect%20x=%22279%22%20y=%22217%22%20width=%2222%22%20height=%2283%22%20rx=%222%22%20fill=%22%23ef6f6c%22/%3E%3Crect%20x=%22279%22%20y=%22229%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22279%22%20y=%22239%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20314%20300)%22%3E%3Crect%20x=%22302%22%20y=%22217%22%20width=%2225%22%20height=%2283%22%20rx=%222%22%20fill=%22%237bc86c%22/%3E%3Crect%20x=%22302%22%20y=%22229%22%20width=%2225%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22302%22%20y=%22239%22%20width=%2225%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20340%20300)%22%3E%3Crect%20x=%22329%22%20y=%22219%22%20width=%2222%22%20height=%2281%22%20rx=%222%22%20fill=%22%23f7b955%22/%3E%3Crect%20x=%22329%22%20y=%22231%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22329%22%20y=%22241%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20364%20300)%22%3E%3Crect%20x=%22351%22%20y=%22232%22%20width=%2226%22%20height=%2268%22%20rx=%222%22%20fill=%22%237bc86c%22/%3E%3Crect%20x=%22351%22%20y=%22244%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22351%22%20y=%22254%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20392%20300)%22%3E%3Crect%20x=%22380%22%20y=%22241%22%20width=%2225%22%20height=%2259%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%22380%22%20y=%22253%22%20width=%2225%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22380%22%20y=%22263%22%20width=%2225%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%22300%22%20width=%22390%22%20height=%2212%22%20fill=%22url(%23wd)%22/%3E%3Crect%20x=%220%22%20y=%22312%22%20width=%22390%22%20height=%224%22%20fill=%22%23000%22%20opacity=%22.08%22/%3E%3Cg%20transform=%22rotate(0%201%20560)%22%3E%3Crect%20x=%22-6%22%20y=%22497%22%20width=%2214%22%20height=%2263%22%20rx=%222%22%20fill=%22%23f7b955%22/%3E%3Crect%20x=%22-6%22%20y=%22509%22%20width=%2214%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22-6%22%20y=%22519%22%20width=%2214%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-8%2021%20560)%22%3E%3Crect%20x=%229%22%20y=%22483%22%20width=%2225%22%20height=%2277%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%229%22%20y=%22495%22%20width=%2225%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%229%22%20y=%22505%22%20width=%2225%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%2052%20560)%22%3E%3Crect%20x=%2244%22%20y=%22500%22%20width=%2217%22%20height=%2260%22%20rx=%222%22%20fill=%22%236cc4a1%22/%3E%3Crect%20x=%2244%22%20y=%22512%22%20width=%2217%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2244%22%20y=%22522%22%20width=%2217%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-8%2077%20560)%22%3E%3Crect%20x=%2264%22%20y=%22470%22%20width=%2226%22%20height=%2290%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%2264%22%20y=%22482%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%2264%22%20y=%22492%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20110%20560)%22%3E%3Crect%20x=%22100%22%20y=%22470%22%20width=%2221%22%20height=%2290%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22100%22%20y=%22482%22%20width=%2221%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22100%22%20y=%22492%22%20width=%2221%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20130%20560)%22%3E%3Crect%20x=%22121%22%20y=%22473%22%20width=%2219%22%20height=%2287%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22121%22%20y=%22485%22%20width=%2219%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22121%22%20y=%22495%22%20width=%2219%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20154%20560)%22%3E%3Crect%20x=%22143%22%20y=%22492%22%20width=%2222%22%20height=%2268%22%20rx=%222%22%20fill=%22%236cc4a1%22/%3E%3Crect%20x=%22143%22%20y=%22504%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22143%22%20y=%22514%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20173%20560)%22%3E%3Crect%20x=%22166%22%20y=%22491%22%20width=%2214%22%20height=%2269%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22166%22%20y=%22503%22%20width=%2214%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22166%22%20y=%22513%22%20width=%2214%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-8%20192%20560)%22%3E%3Crect%20x=%22181%22%20y=%22470%22%20width=%2222%22%20height=%2290%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22181%22%20y=%22482%22%20width=%2222%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22181%22%20y=%22492%22%20width=%2222%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20225%20560)%22%3E%3Crect%20x=%22213%22%20y=%22491%22%20width=%2224%22%20height=%2269%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%22213%22%20y=%22503%22%20width=%2224%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22213%22%20y=%22513%22%20width=%2224%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20252%20560)%22%3E%3Crect%20x=%22239%22%20y=%22480%22%20width=%2226%22%20height=%2280%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22239%22%20y=%22492%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22239%22%20y=%22502%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(-8%20279%20560)%22%3E%3Crect%20x=%22266%22%20y=%22477%22%20width=%2226%22%20height=%2283%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%22266%22%20y=%22489%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22266%22%20y=%22499%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20310%20560)%22%3E%3Crect%20x=%22302%22%20y=%22471%22%20width=%2217%22%20height=%2289%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22302%22%20y=%22483%22%20width=%2217%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22302%22%20y=%22493%22%20width=%2217%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20333%20560)%22%3E%3Crect%20x=%22321%22%20y=%22473%22%20width=%2224%22%20height=%2287%22%20rx=%222%22%20fill=%22%23ff9f68%22/%3E%3Crect%20x=%22321%22%20y=%22485%22%20width=%2224%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22321%22%20y=%22495%22%20width=%2224%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20358%20560)%22%3E%3Crect%20x=%22348%22%20y=%22488%22%20width=%2221%22%20height=%2272%22%20rx=%222%22%20fill=%22%23f08cae%22/%3E%3Crect%20x=%22348%22%20y=%22500%22%20width=%2221%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22348%22%20y=%22510%22%20width=%2221%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Cg%20transform=%22rotate(0%20384%20560)%22%3E%3Crect%20x=%22371%22%20y=%22472%22%20width=%2226%22%20height=%2288%22%20rx=%222%22%20fill=%22%239b7ede%22/%3E%3Crect%20x=%22371%22%20y=%22484%22%20width=%2226%22%20height=%225%22%20fill=%22%23fff%22%20opacity=%22.55%22/%3E%3Crect%20x=%22371%22%20y=%22494%22%20width=%2226%22%20height=%223%22%20fill=%22%23fff%22%20opacity=%22.4%22/%3E%3C/g%3E%3Crect%20x=%220%22%20y=%22560%22%20width=%22390%22%20height=%2212%22%20fill=%22url(%23wd)%22/%3E%3Crect%20x=%220%22%20y=%22572%22%20width=%22390%22%20height=%224%22%20fill=%22%23000%22%20opacity=%22.08%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2270%22%20r=%2270%22%20fill=%22%23fff6c9%22%20opacity=%22.8%22/%3E%3Ccircle%20cx=%22330%22%20cy=%2270%22%20r=%2240%22%20fill=%22%23ffe78a%22/%3E%3Cpath%20d=%22M40%20150%20q30%20-60%2070%200z%22%20fill=%22%23f7b955%22/%3E%3Crect%20x=%2273%22%20y=%22150%22%20width=%224%22%20height=%2240%22%20fill=%22%238a6a43%22/%3E%3Cellipse%20cx=%2275%22%20cy=%22192%22%20rx=%2220%22%20ry=%225%22%20fill=%22%238a6a43%22/%3E%3Crect%20x=%2240%22%20y=%22815%22%20width=%22150%22%20height=%2224%22%20rx=%224%22%20fill=%22%235aa9e6%22/%3E%3Crect%20x=%2248%22%20y=%22823%22%20width=%22134%22%20height=%224%22%20fill=%22%23fff%22%20opacity=%22.6%22/%3E%3Crect%20x=%2250%22%20y=%22789%22%20width=%22130%22%20height=%2224%22%20rx=%224%22%20fill=%22%23ef6f6c%22/%3E%3Crect%20x=%2258%22%20y=%22797%22%20width=%22114%22%20height=%224%22%20fill=%22%23fff%22%20opacity=%22.6%22/%3E%3Crect%20x=%2240%22%20y=%22763%22%20width=%22110%22%20height=%2224%22%20rx=%224%22%20fill=%22%23f7b955%22/%3E%3Crect%20x=%2248%22%20y=%22771%22%20width=%2294%22%20height=%224%22%20fill=%22%23fff%22%20opacity=%22.6%22/%3E%3Crect%20x=%2250%22%20y=%22737%22%20width=%2290%22%20height=%2224%22%20rx=%224%22%20fill=%22%236cc4a1%22/%3E%3Crect%20x=%2258%22%20y=%22745%22%20width=%2274%22%20height=%224%22%20fill=%22%23fff%22%20opacity=%22.6%22/%3E%3Cg%20transform=%22translate(250%20770)%22%3E%3Cpath%20d=%22M0%200h70l-6%2040a10%208%200%200%201-10%207H16a10%208%200%200%201-10-7z%22%20fill=%22%23fff%22/%3E%3Cpath%20d=%22M70%208c18-2%2018%2024-4%2024%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%226%22/%3E%3Cellipse%20cx=%2235%22%20cy=%222%22%20rx=%2232%22%20ry=%225%22%20fill=%22%23c98b57%22/%3E%3Cpath%20d=%22M26%20-8c-6-10%206-12%200-22M42%20-8c-6-10%206-12%200-22%22%20stroke=%22%239b7ede%22%20stroke-width=%223%22%20fill=%22none%22%20opacity=%22.5%22%20stroke-linecap=%22round%22/%3E%3C/g%3E%3C/svg%3E")}
 .top,#main,.nav{position:relative;z-index:1}
-.nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .nav button{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;color:var(--mute)}
 .nav button svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav button[aria-current="true"]{color:var(--accent)}
@@ -253,6 +255,33 @@ body[data-sec=run] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%
 .mvr button{height:40px;border:1px solid var(--line);border-radius:10px;font-weight:600;color:var(--accent)}
 .panel>header div+button{margin-left:auto}
 .panel>header .hb{display:flex;gap:2px}
+.td{padding:12px 12px 0;display:flex;flex-direction:column;gap:12px}
+.tq,.bq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.tq .cn,.bq .cn{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 12px}
+.tq .cn:focus,.bq .cn:focus{outline:2px solid var(--accent);outline-offset:0}
+.tq-r{display:flex;align-items:center;gap:8px}
+.tq .cdl,.bq .cdl{font-size:13px;font-weight:700;color:var(--ink)}
+.tq .cd,.bq .cd{height:40px;font-size:15px}
+.tq .primary,.bq .primary{height:40px;padding:0 20px;border-radius:10px;flex:none}
+.tlist{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tlist .tk{border-bottom:1px solid var(--line);align-items:center;background:transparent}
+.tlist .tk:last-child{border-bottom:0}
+.tk>.tdue{flex:none;font-size:13px;line-height:26px;padding:0 10px;font-weight:700;margin-left:4px}
+.tdbar{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 14px;font-size:14px}
+.tdbar span{display:flex;gap:2px}
+.tdbar button{font-size:13px;font-weight:700;color:var(--accent);padding:8px}
+.tdbar .dg{color:var(--sun)}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.rt b{font-size:24px;line-height:1.1}
+.rt small{font-size:10px;color:var(--mute);text-align:center;line-height:1.2}
+.rt[aria-pressed="true"]{border-color:var(--accent);background:var(--sel)}
+.rt[aria-pressed="true"] small{color:var(--ink);font-weight:700}
+.rg-a,.rg-b,.rg-c,.rg-d{font-weight:700}
+.rtg{flex:none;align-self:center;font-size:24px;font-weight:700;width:34px;text-align:center}
+.rr.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.bkf{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:12px;padding:3px 4px 3px 12px;font-size:13px;margin:0 0 8px;width:fit-content}
+.bkf button{color:var(--accent);font-weight:700;padding:4px 8px}
 </style>
 </head>
 <body data-sec="cal">
@@ -281,6 +310,7 @@ body[data-sec=run] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%
   <button data-sec="cal"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>予定表</button>
   <button data-sec="todo"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9 7.5v8M15 7.5v4"/></svg>やること</button>
   <button data-sec="diary"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 4.5h10a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M8.5 8.5h6M8.5 12h6"/></svg>日記</button>
+  <button data-sec="book"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>読書</button>
   <button data-sec="run"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="14.5" cy="5" r="1.8"/><path d="M12 9.5l-3 3 3.5 2.5-1 4.5M12 9.5l4 1.5 2 3M9 12.5l-3.5 1"/></svg>ランニング</button>
 </nav>
 <button id="fab" aria-label="予定を追加"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -324,8 +354,8 @@ body[data-sec=run] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="bk-title">
     <div class="sh-head"><span style="width:60px"></span><h2 id="bk-title">通知・バックアップ</h2><button type="button" class="ghost" id="bk-close">閉じる</button></div>
     <div class="sh-body">
-      <p class="note" style="margin:8px 0 14px">予定・日記・ランニング記録・やることはこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
-      <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">予定・日記・ラン・やることを書き出す (ファイル保存)</button>
+      <p class="note" style="margin:8px 0 14px">予定・日記・ランニング記録・やること・読書はこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
+      <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">すべてのデータを書き出す (ファイル保存)</button>
       <button type="button" class="primary" id="bk-ics" style="height:44px;border-radius:10px;margin-top:12px">通知つき予定をカレンダーに追加 (.ics)</button>
       <p class="note" style="margin:8px 0 0">「前日の18時に通知」をオンにした、これからの予定をカレンダー用のファイルにします。ファイルを開いて「カレンダーに追加」すると、iPhoneのカレンダーから前日18時に通知が届きます。予定を増やしたり変えたりしたら、もう一度書き出してください。</p>
       <label class="danger" style="display:grid;place-items:center;border-color:var(--accent);color:var(--accent);cursor:pointer">バックアップから読み込む<input type="file" id="bk-file" accept="application/json,.json" hidden></label>
@@ -344,27 +374,26 @@ body[data-sec=run] #bg{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%
       <input id="t-title" class="title" placeholder="タスクの内容" maxlength="200" aria-label="タスクの内容">
       <label class="fcol"><span>説明</span><textarea id="t-notes" rows="3" maxlength="2000" placeholder="説明を追加"></textarea></label>
       <div class="row"><span>期限</span><input type="date" id="t-due" aria-label="期限"><button type="button" class="ghost" id="t-due-clear">クリア</button></div>
-      <label class="row"><span>リスト</span><select id="t-list"></select></label>
       <label class="row sw"><span style="width:auto;color:var(--ink)">完了</span><input type="checkbox" id="t-done"></label>
-      <div class="mvr"><button type="button" id="t-up">↑ 上へ</button><button type="button" id="t-down">↓ 下へ</button></div>
       <p id="t-err" class="err" role="alert" hidden></p>
       <button type="button" id="t-del" class="danger">このカードを削除</button>
     </div>
   </form>
 </div>
-<div id="ls" class="sheet" hidden>
-  <div class="scrim" id="ls-scrim"></div>
-  <form class="card" id="ls-form" novalidate autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="ls-h">
+<div id="bs" class="sheet" hidden>
+  <div class="scrim" id="bs-scrim"></div>
+  <form class="card" id="bs-form" novalidate autocomplete="off" role="dialog" aria-modal="true" aria-labelledby="bs-h">
     <div class="sh-head">
-      <button type="button" class="ghost" id="ls-cancel">キャンセル</button>
-      <h2 id="ls-h">新しいリスト</h2>
+      <button type="button" class="ghost" id="bs-cancel">キャンセル</button>
+      <h2 id="bs-h">本の編集</h2>
       <button type="submit" class="primary">保存</button>
     </div>
     <div class="sh-body">
-      <input id="l-name" class="title" placeholder="リスト名" maxlength="40" aria-label="リスト名">
-      <p id="l-err" class="err" role="alert" hidden></p>
-      <button type="button" id="l-clear" class="danger" hidden>完了したカードをすべて削除</button>
-      <button type="button" id="l-del" class="danger" hidden>このリストを削除</button>
+      <input id="b-title" class="title" placeholder="本の題名" maxlength="120" aria-label="本の題名">
+      <div class="rates" id="b-rates" role="group" aria-label="評価"></div>
+      <div class="row"><span>読んだ日</span><input type="date" id="b-date" aria-label="読んだ日"></div>
+      <p id="b-err" class="err" role="alert" hidden></p>
+      <button type="button" id="bs-del" class="danger">この本を削除</button>
     </div>
   </form>
 </div>
@@ -473,108 +502,136 @@ function loadLocal(){
     else ls.forEach(l=>{const ex=todo.lists.find(x=>x.id===l.id);if(ex)ex.name=l.name;else todo.lists.push(l)});
     for(const id in o.tasks){const t=o.tasks[id];if(t&&typeof t.title==='string'){if(!todo.lists.find(x=>x.id===t.list))t.list=todo.lists[0].id;todo.tasks[id]=t}}
   }}catch(e){}
+  try{const a=JSON.parse(localStorage.getItem(LSB)||'[]');a.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate])books.push({id:String(b.id),title:b.title,rate:b.rate,date:b.date,ts:Number(b.ts)||0})})}catch(e){}
   try{const o=JSON.parse(localStorage.getItem(LSR)||'{}');for(const k in o){const v=Number(o[k]);if(v>0)runs[k]=v}}catch(e){}
 }
 const LSR='sched.runs.v1',LST='sched.todo.v1';
 function mirrorTodo(){try{localStorage.setItem(LST,JSON.stringify(todo))}catch(e){toast('保存できませんでした。ブラウザの保存領域を確認してください')}}
 const taskArr=()=>Object.values(todo.tasks);
-const listName=id=>{const l=todo.lists.find(x=>x.id===id);return l?l.name:''};
 const lname=n=>n==='マイタスク'?'やること':n;
 const okey=t=>t.ord!=null?t.ord:t.ts;
-const colTasks=id=>taskArr().filter(t=>t.list===id).sort((a,b)=>okey(a)-okey(b));
+let tdShow=true;
+try{tdShow=localStorage.getItem('sched.tdshow')!=='0'}catch(e){}
 function dueTasks(k){return taskArr().filter(t=>!t.done&&t.due===k)}
 function fmtDue(k){const d=parseD(k),diff=Math.round((d-sod(new Date()))/DAYMS);return diff===0?'今日':diff===1?'明日':diff===-1?'昨日':(d.getMonth()+1)+'/'+d.getDate()+'('+DAYS[d.getDay()]+')'}
 const CHK='<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const CALI='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const CALI='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
 function dueBadge(t){
   if(!t.due)return '';
   const k=todayKey(),c=t.done?' ok':t.due<k?' over':t.due===k?' now':'';
   return '<span class="tdue'+c+'">'+CALI+fmtDue(t.due)+'</span>';
 }
-function cardHTML(t,cls,showList){
-  const ln=showList&&todo.lists.length>1?'<span class="tdue">'+esc(listName(t.list))+'</span>':'';
-  const meta=dueBadge(t)+ln+(t.notes?'<span class="tdue ic" title="説明あり">≡</span>':'');
-  return '<div class="tk'+cls+(t.done?' done':'')+'"><button type="button" class="ck" data-tck="'+esc(t.id)+'" role="checkbox" aria-checked="'+!!t.done+'" aria-label="'+esc(t.title)+'を'+(t.done?'未完了に戻す':'完了にする')+'"><span class="c">'+CHK+'</span></button><button type="button" class="tbody" data-ted="'+esc(t.id)+'"><span class="tt">'+esc(t.title)+'</span>'+(meta?'<span class="tm">'+meta+'</span>':'')+'</button></div>';
+function cardHTML(t){
+  return '<div class="tk'+(t.done?' done':'')+'"><button type="button" class="ck" data-tck="'+esc(t.id)+'" role="checkbox" aria-checked="'+!!t.done+'" aria-label="'+esc(t.title)+'を'+(t.done?'未完了に戻す':'完了にする')+'"><span class="c">'+CHK+'</span></button><button type="button" class="tbody" data-ted="'+esc(t.id)+'"><span class="tt">'+esc(t.title)+'</span>'+(t.notes?'<span class="tn">'+esc(String(t.notes).split('\n')[0])+'</span>':'')+'</button>'+dueBadge(t)+'</div>';
 }
 function todoHTML(){
-  let h='<div class="board" id="board">';
-  todo.lists.forEach(l=>{
-    const ts=colTasks(l.id),id=esc(l.id);
-    h+='<section class="tcol" aria-label="'+esc(l.name)+'"><header><h3>'+esc(l.name)+'</h3><span class="cnt">'+ts.length+'</span><button type="button" class="ib sm" data-lm="'+id+'" aria-label="'+esc(l.name)+'の設定"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button></header>';
-    h+='<div class="tcards">'+(ts.length?ts.map(t=>cardHTML(t,' tcard',false)).join(''):'<div class="tcempty">カードはありません</div>')+'</div>';
-    h+='<form class="cadd" data-lid="'+id+'" novalidate autocomplete="off"><input class="cn" maxlength="200" placeholder="＋ カードを追加" aria-label="'+esc(l.name)+'にカードを追加"><div class="cadd-r"><label class="cdl"><span>期限</span><input type="date" class="cd" aria-label="期限"></label><button class="primary" type="submit">追加</button></div></form></section>';
-  });
-  return h+'<section class="tcol addcol"><button type="button" data-act="newlist">＋ リストを追加</button></section></div><div class="pad"></div>';
+  const all=taskArr();
+  const act=all.filter(t=>!t.done).sort((a,b)=>{const p=a.due||'9999',q2=b.due||'9999';return p<q2?-1:p>q2?1:okey(a)-okey(b)});
+  const done=all.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+  let h='<div class="td"><form class="tq" id="td-add" novalidate autocomplete="off"><input class="cn" id="td-new" maxlength="200" placeholder="やることを入力" aria-label="やることを入力"><div class="tq-r"><label class="cdl"><span>期限</span><input type="date" class="cd" id="td-due" aria-label="期限"></label><button class="primary" type="submit">追加</button></div></form>';
+  h+=act.length?'<div class="tlist">'+act.map(cardHTML).join('')+'</div>':'<div class="panel" style="margin:0"><div class="empty">'+(done.length?'すべて完了しました。':'やることはまだありません。上の欄から追加できます。')+'</div></div>';
+  if(done.length){
+    h+='<div class="tdbar"><b>完了 ('+done.length+')</b><span><button type="button" data-act="tdshow">'+(tdShow?'非表示にする':'表示する')+'</button>'+(tdShow?'<button type="button" class="dg" data-act="tdclear">すべて削除</button>':'')+'</span></div>';
+    if(tdShow)h+='<div class="tlist">'+done.map(cardHTML).join('')+'</div>';
+  }
+  return h+'</div><div class="pad"></div>';
 }
 function toggleTask(id){const t=todo.tasks[id];if(!t)return;t.done=!t.done;t.doneAt=t.done?Date.now():0;mirrorTodo();render(true)}
-function moveCard(id,dir){
-  const t=todo.tasks[id];if(!t)return;
-  const arr=colTasks(t.list),i=arr.findIndex(x=>x.id===id),j=i+dir;
-  if(j<0||j>=arr.length){toast(dir<0?'いちばん上です':'いちばん下です');return}
-  const a=arr[i],b=arr[j],ka=okey(a),kb=okey(b);
-  if(ka===kb)a.ord=ka+(dir<0?-.5:.5);else{a.ord=kb;b.ord=ka}
-  mirrorTodo();render(true);toast(dir<0?'上へ移動しました':'下へ移動しました');
+function clearDone(btn){
+  if(btn.dataset.arm!=='1'){btn.dataset.arm='1';btn.textContent='もう一度押すと削除';setTimeout(()=>{btn.dataset.arm='';btn.textContent='すべて削除'},3500);return}
+  for(const id in todo.tasks){if(todo.tasks[id].done)delete todo.tasks[id]}
+  mirrorTodo();render(true);toast('削除しました');
 }
-// --- カードの編集シート ---
+// --- やることの編集シート ---
 let tsId=null,tsArm=0;
 function openTask(id){
   const t=todo.tasks[id];if(!t)return;
   tsId=id;tsArm=0;
   $('t-title').value=t.title;$('t-notes').value=t.notes||'';$('t-due').value=t.due||'';$('t-done').checked=!!t.done;
-  $('t-list').innerHTML=todo.lists.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join('');$('t-list').value=t.list;
-  $('t-err').hidden=true;$('t-del').textContent='このカードを削除';$('t-del').classList.remove('arm');
+  $('t-err').hidden=true;$('t-del').textContent='このやることを削除';$('t-del').classList.remove('arm');
   $('ts').hidden=false;
 }
 function closeTask(){$('ts').hidden=true;tsId=null}
 $('ts-scrim').onclick=closeTask;$('ts-cancel').onclick=closeTask;
 $('t-due-clear').onclick=()=>{$('t-due').value=''};
-$('t-up').onclick=()=>moveCard(tsId,-1);
-$('t-down').onclick=()=>moveCard(tsId,1);
 $('ts-form').addEventListener('submit',e=>{
   e.preventDefault();
   const t=todo.tasks[tsId];if(!t){closeTask();return}
   const title=$('t-title').value.trim();
-  if(!title){$('t-err').textContent='タスクの内容を入力してください。';$('t-err').hidden=false;return}
+  if(!title){$('t-err').textContent='内容を入力してください。';$('t-err').hidden=false;return}
   t.title=title;t.notes=$('t-notes').value.trim();t.due=$('t-due').value;
   const dn=$('t-done').checked;if(dn!==!!t.done){t.done=dn;t.doneAt=dn?Date.now():0}
-  const nl=$('t-list').value;if(nl!==t.list){t.list=nl;t.ord=Date.now()}
   mirrorTodo();closeTask();render(true);toast('保存しました');
 });
 $('t-del').addEventListener('click',()=>{
-  if(!tsArm){tsArm=1;$('t-del').textContent='もう一度押すと削除します';$('t-del').classList.add('arm');setTimeout(()=>{if(tsArm){tsArm=0;$('t-del').textContent='このカードを削除';$('t-del').classList.remove('arm')}},3500);return}
+  if(!tsArm){tsArm=1;$('t-del').textContent='もう一度押すと削除します';$('t-del').classList.add('arm');setTimeout(()=>{if(tsArm){tsArm=0;$('t-del').textContent='このやることを削除';$('t-del').classList.remove('arm')}},3500);return}
   delete todo.tasks[tsId];mirrorTodo();closeTask();render(true);toast('削除しました');
 });
-// --- リストの編集シート ---
-let lsId=null,lsArm=0,lcArm=0;
-function openList(id){
-  lsId=id||null;lsArm=0;lcArm=0;
-  $('l-name').value=id?listName(id):'';$('ls-h').textContent=id?'リストの設定':'新しいリスト';
-  $('l-del').hidden=!id||todo.lists.length<2;$('l-del').textContent='このリストを削除';$('l-del').classList.remove('arm');
-  $('l-clear').hidden=!id;$('l-clear').textContent='完了したカードをすべて削除';$('l-clear').classList.remove('arm');
-  $('l-err').hidden=true;
-  $('ls').hidden=false;setTimeout(()=>$('l-name').focus(),50);
+// ===== 読書 =====
+const LSB='sched.books.v1';
+const books=[];
+const RATES=[['◎','もう一度読みたい','a'],['◯','参考になった','b'],['△','参考にならない','c'],['×','リタイア','d']];
+const RCOL={'◎':'#17864f','◯':'#1f7ae0','△':'#c76a12','×':'#7a8594'};
+let bkUnit='month',bkSort='new',bkSel='',bkRate='◎',bkN=30;
+function mirrorBooks(){try{localStorage.setItem(LSB,JSON.stringify(books))}catch(e){toast('保存できませんでした。ブラウザの保存領域を確認してください')}}
+function ratesHTML(sel){return RATES.map(r=>'<button type="button" class="rt" data-rate="'+r[0]+'" aria-pressed="'+(sel===r[0])+'" aria-label="'+r[0]+' '+r[1]+'"><b style="color:'+RCOL[r[0]]+'">'+r[0]+'</b><small>'+r[1]+'</small></button>').join('')}
+function bookAgg(unit){
+  const m=new Map();
+  books.forEach(b=>{const k=unit==='year'?b.date.slice(0,4):b.date.slice(0,7),o=m.get(k)||{key:k,n:0,r:{}};o.n++;o.r[b.rate]=(o.r[b.rate]||0)+1;m.set(k,o)});
+  return [...m.values()];
 }
-function closeList(){$('ls').hidden=true;lsId=null}
-$('ls-scrim').onclick=closeList;$('ls-cancel').onclick=closeList;
-$('ls-form').addEventListener('submit',e=>{
+const bkLabel=k=>k.length===4?k+'年':k.slice(0,4)+'年'+Number(k.slice(5))+'月';
+function bookHTML(){
+  const now=new Date(),ym=dkey(now).slice(0,7),y=ym.slice(0,4);
+  const mo=books.filter(b=>b.date.slice(0,7)===ym).length,yr=books.filter(b=>b.date.slice(0,4)===y).length;
+  return '<div class="rn"><div class="rn-tiles"><div><small>今月</small><b>'+mo+'<i>冊</i></b></div><div><small>今年</small><b>'+yr+'<i>冊</i></b></div><div><small>合計</small><b>'+books.length+'<i>冊</i></b></div></div>'
+   +'<form class="bq" id="bk-form" novalidate autocomplete="off"><input class="cn" id="bk-title" maxlength="120" placeholder="本の題名" aria-label="本の題名"><div class="rates" id="bk-rates" role="group" aria-label="評価">'+ratesHTML(bkRate)+'</div><div class="tq-r"><label class="cdl"><span>読んだ日</span><input type="date" class="cd" id="bk-date" aria-label="読んだ日"></label><button class="primary" type="submit">追加</button></div><p id="bk-err" class="err" role="alert" hidden></p></form>'
+   +'<div id="bk-agg"></div><div id="bk-list"></div></div><div class="pad"></div>';
+}
+function bookList(){
+  const ag=$('bk-agg'),ls=$('bk-list');if(!ag)return;
+  const U=[['month','月間'],['year','年間']],S=[['new','新しい順'],['old','古い順'],['cnt','冊数が多い順']];
+  let h='<div class="rn-ctl"><div class="sg" role="group" aria-label="集計の単位">'+U.map(x=>'<button type="button" data-bu="'+x[0]+'" aria-pressed="'+(bkUnit===x[0])+'">'+x[1]+'</button>').join('')+'</div><div class="sg" role="group" aria-label="並べ替え">'+S.map(x=>'<button type="button" data-bso="'+x[0]+'" aria-pressed="'+(bkSort===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
+  const list=bookAgg(bkUnit);
+  if(bkSort==='new')list.sort((a,b)=>a.key<b.key?1:-1);else if(bkSort==='old')list.sort((a,b)=>a.key<b.key?-1:1);else list.sort((a,b)=>b.n-a.n||(a.key<b.key?1:-1));
+  if(!list.length)h+='<div class="panel" style="margin:0"><div class="empty">まだ記録がありません。上の欄に題名と評価を入れて追加してください。</div></div>';
+  else{
+    const max=Math.max(...list.map(o=>o.n));
+    h+='<div class="rn-list">'+list.map(o=>{
+      const sub=RATES.filter(r=>o.r[r[0]]).map(r=>r[0]+o.r[r[0]]).join('  ');
+      return '<button type="button" class="rr'+(bkSel===o.key?' sel':'')+'" data-bsel="'+o.key+'"><span class="rbar" style="width:'+Math.max(4,o.n/max*100)+'%"></span><span class="rl"><b>'+bkLabel(o.key)+'</b><small>'+sub+'</small></span><span class="rk">'+o.n+'<i>冊</i></span></button>';
+    }).join('')+'</div>';
+  }
+  ag.innerHTML=h;
+  const shown=books.filter(b=>!bkSel||b.date.startsWith(bkSel)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
+  let l='<h3 class="ah">読んだ本'+(shown.length?'（'+shown.length+'冊）':'')+'</h3>';
+  if(bkSel)l+='<div class="bkf">表示中: '+bkLabel(bkSel)+'<button type="button" data-act="bkclear">すべて表示</button></div>';
+  l+=shown.length?'<div class="ag" style="margin:0">'+shown.slice(0,bkN).map(b=>{const d=parseD(b.date);return '<button class="li" data-bk="'+esc(b.id)+'" style="--c:var(--accent)"><span class="lt">'+(d.getMonth()+1)+'/'+d.getDate()+'<br><small>'+d.getFullYear()+'</small></span><span class="lb"><b>'+esc(b.title)+'</b></span><span class="rtg" style="color:'+RCOL[b.rate]+'">'+b.rate+'</span></button>'}).join('')+'</div>'+(shown.length>bkN?'<button class="morebtn" data-act="bkmore">さらに表示</button>':''):'<div class="panel" style="margin:0"><div class="empty">該当する本はありません。</div></div>';
+  ls.innerHTML=l;
+}
+let bsId=null,bsRate='◎',bsArm=0;
+function openBook(id){
+  const b=books.find(x=>x.id===id);if(!b)return;
+  bsId=id;bsRate=b.rate;bsArm=0;
+  $('b-title').value=b.title;$('b-date').value=b.date;$('b-rates').innerHTML=ratesHTML(bsRate);
+  $('b-err').hidden=true;$('bs-del').textContent='この本を削除';$('bs-del').classList.remove('arm');
+  $('bs').hidden=false;
+}
+function closeBook(){$('bs').hidden=true;bsId=null}
+$('bs-scrim').onclick=closeBook;$('bs-cancel').onclick=closeBook;
+$('b-rates').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;bsRate=b.dataset.rate;$('b-rates').innerHTML=ratesHTML(bsRate)});
+$('bs-form').addEventListener('submit',e=>{
   e.preventDefault();
-  const name=$('l-name').value.trim();
-  if(!name){$('l-err').textContent='リスト名を入力してください。';$('l-err').hidden=false;return}
-  if(lsId){const l=todo.lists.find(x=>x.id===lsId);if(l)l.name=name;bdEnd=false}
-  else{todo.lists.push({id:newId(),name});bdEnd=true}
-  mirrorTodo();closeList();render(!lsId&&false);
+  const b=books.find(x=>x.id===bsId);if(!b){closeBook();return}
+  const t=$('b-title').value.trim(),d=$('b-date').value;
+  if(!t){$('b-err').textContent='題名を入力してください。';$('b-err').hidden=false;return}
+  if(!d){$('b-err').textContent='読んだ日を入力してください。';$('b-err').hidden=false;return}
+  b.title=t;b.date=d;b.rate=bsRate;mirrorBooks();closeBook();render(true);toast('保存しました');
 });
-$('l-clear').addEventListener('click',()=>{
-  if(!lcArm){lcArm=1;$('l-clear').textContent='もう一度押すと完了カードを削除します';$('l-clear').classList.add('arm');setTimeout(()=>{if(lcArm){lcArm=0;$('l-clear').textContent='完了したカードをすべて削除';$('l-clear').classList.remove('arm')}},3500);return}
-  const id=lsId;for(const k in todo.tasks){const t=todo.tasks[k];if(t.list===id&&t.done)delete todo.tasks[k]}
-  mirrorTodo();closeList();render(true);toast('削除しました');
-});
-$('l-del').addEventListener('click',()=>{
-  if(!lsArm){lsArm=1;$('l-del').textContent='もう一度押すと、リストとカードを削除します';$('l-del').classList.add('arm');setTimeout(()=>{if(lsArm){lsArm=0;$('l-del').textContent='このリストを削除';$('l-del').classList.remove('arm')}},3500);return}
-  const id=lsId;if(todo.lists.length<2)return;
-  todo.lists=todo.lists.filter(x=>x.id!==id);
-  for(const k in todo.tasks){if(todo.tasks[k].list===id)delete todo.tasks[k]}
-  mirrorTodo();closeList();render(true);toast('削除しました');
+$('bs-del').addEventListener('click',()=>{
+  if(!bsArm){bsArm=1;$('bs-del').textContent='もう一度押すと削除します';$('bs-del').classList.add('arm');setTimeout(()=>{if(bsArm){bsArm=0;$('bs-del').textContent='この本を削除'; $('bs-del').classList.remove('arm')}},3500);return}
+  const i=books.findIndex(x=>x.id===bsId);if(i>=0)books.splice(i,1);
+  mirrorBooks();closeBook();render(true);toast('削除しました');
 });
 function mirrorRuns(){try{localStorage.setItem(LSR,JSON.stringify(runs))}catch(e){toast('記録を保存できませんでした。ブラウザの保存領域を確認してください')}}
 const f1=n=>(Math.round(n*10)/10).toFixed(1);
@@ -643,7 +700,7 @@ function removeEvent(id){events.delete(id);mirror();render(true)}
 
 // ===== 描画 =====
 function dayTitle(d){return (d.getMonth()+1)+'月'+d.getDate()+'日('+DAYS[d.getDay()]+')'}
-const secOf=v=>(v==='todo'||v==='diary'||v==='run')?v:'cal';
+const secOf=v=>(v==='todo'||v==='diary'||v==='run'||v==='book')?v:'cal';
 function updateHeader(){
   const sec=secOf(view),yr=y=>y!==new Date().getFullYear()?y+'年':'';
   let t='';
@@ -651,6 +708,7 @@ function updateHeader(){
   else if(view==='day'||view==='diary'||view==='run')t=yr(cur.getFullYear())+dayTitle(cur);
   else if(view==='week'){const ws=weekStart(cur),we=addDays(ws,6);t=yr(ws.getFullYear())+(ws.getMonth()+1)+'/'+ws.getDate()+'〜'+(we.getMonth()+1)+'/'+we.getDate()}
   else if(view==='todo')t='やること';
+  else if(view==='book')t='読書';
   else t=q?'検索結果':'予定一覧';
   $('ttl').textContent=t;
   document.body.dataset.sec=sec;
@@ -658,8 +716,8 @@ function updateHeader(){
   $('seg').hidden=sec!=='cal';
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===view)));
   document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.sec===sec)));
-  $('b-prev').hidden=$('b-next').hidden=view==='agenda'||view==='todo';
-  $('b-today').hidden=view==='todo';
+  $('b-prev').hidden=$('b-next').hidden=view==='agenda'||view==='todo'||view==='book';
+  $('b-today').hidden=view==='todo'||view==='book';
   $('b-search').hidden=sec!=='cal';
   $('b-search').classList.toggle('on',!$('sbar').hidden);
   $('fab').hidden=sec!=='cal';
@@ -761,16 +819,13 @@ function render(keep){
   dyFlush();
   const main=$('main'),st=main.scrollTop,bd=main.querySelector('.board'),sl=bd?bd.scrollLeft:0;
   updateHeader();
-  main.innerHTML=view==='month'?monthHTML():view==='week'?weekHTML():view==='day'?dayHTML():view==='agenda'?agendaHTML():view==='diary'?diaryHTML():view==='run'?runHTML():todoHTML();
+  main.innerHTML=view==='month'?monthHTML():view==='week'?weekHTML():view==='day'?dayHTML():view==='agenda'?agendaHTML():view==='diary'?diaryHTML():view==='run'?runHTML():view==='book'?bookHTML():todoHTML();
   if(view==='run'){const v=runs[dkey(cur)];$('rn-km').value=v!=null?f2(v):'';runList()}
   if(view==='diary'){const ta=$('dy-text');ta.value=diary[dkey(cur)]?diary[dkey(cur)].t:'';$('dy-q').value=dq;updateCount();dyList()}
   if(view==='day'&&!keep){const now=new Date(),isT=dkey(cur)===dkey(now);main.scrollTop=Math.max(0,(isT?now.getHours()-1:7)*HH)}
   else main.scrollTop=keep?st:0;
-  if(view==='todo'){
-    const b=$('board');
-    if(b){if(bdEnd){b.scrollLeft=b.scrollWidth;bdEnd=false}else if(keep)b.scrollLeft=sl}
-    if(focusLid){const f=[...document.querySelectorAll('.cadd')].find(x=>x.dataset.lid===focusLid);if(f)f.querySelector('.cn').focus({preventScroll:true});focusLid=null}
-  }
+  if(view==='book'){$('bk-date').value=dkey(new Date());bookList()}
+  if(view==='todo'&&focusLid){const f=$('td-new');if(f)f.focus({preventScroll:true});focusLid=null}
 }
 
 // ===== 操作 =====
@@ -802,8 +857,16 @@ $('main').addEventListener('click',e=>{
   if(tck){toggleTask(tck.dataset.tck);return}
   const ted=e.target.closest('[data-ted]');
   if(ted){openTask(ted.dataset.ted);return}
-  const lm=e.target.closest('[data-lm]');
-  if(lm){openList(lm.dataset.lm);return}
+  const rt=e.target.closest('#bk-rates [data-rate]');
+  if(rt){bkRate=rt.dataset.rate;$('bk-rates').innerHTML=ratesHTML(bkRate);return}
+  const bu=e.target.closest('[data-bu]');
+  if(bu){bkUnit=bu.dataset.bu;bkSel='';bookList();return}
+  const bso=e.target.closest('[data-bso]');
+  if(bso){bkSort=bso.dataset.bso;bookList();return}
+  const bsel=e.target.closest('[data-bsel]');
+  if(bsel){bkSel=bkSel===bsel.dataset.bsel?'':bsel.dataset.bsel;bookList();return}
+  const bkb=e.target.closest('[data-bk]');
+  if(bkb){openBook(bkb.dataset.bk);return}
   const ru=e.target.closest('[data-ru]');
   if(ru){runUnit=ru.dataset.ru;runN=20;runList();return}
   const rs=e.target.closest('[data-rs]');
@@ -813,7 +876,7 @@ $('main').addEventListener('click',e=>{
   if(e.target.id==='rn-del'){delete runs[dkey(cur)];mirrorRuns();render(true);toast('削除しました');return}
   const dy=e.target.closest('[data-dy]');
   if(dy){cur=parseD(dy.dataset.dy);render(false);return}
-  if(act){const a=act.dataset.act;if(a==='openweek'){view='week';render(false)}else if(a==='opentodo'){view='todo';render(false)}else if(a==='newlist'){openList(null)}else if(a==='openday'){view='day';render(false)}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}else if(a==='openrun'){view='run';render(false)}else if(a==='runmore'){runN+=20;runList()}return}
+  if(act){const a=act.dataset.act;if(a==='openweek'){view='week';render(false)}else if(a==='opentodo'){view='todo';render(false)}else if(a==='openday'){view='day';render(false)}else if(a==='tdshow'){tdShow=!tdShow;try{localStorage.setItem('sched.tdshow',tdShow?'1':'0')}catch(e){}render(true)}else if(a==='tdclear'){clearDone(act)}else if(a==='bkclear'){bkSel='';bookList()}else if(a==='bkmore'){bkN+=30;bookList()}else if(a==='opendiary'){view='diary';render(false)}else if(a==='more'){agendaN+=60;render(true)}else if(a==='dymore'){dyN+=30;dyList()}else if(a==='openrun'){view='run';render(false)}else if(a==='runmore'){runN+=20;runList()}return}
   const mc=e.target.closest('.mc');
   if(mc){cur=parseD(mc.dataset.d);render(true);return}
   const col=e.target.closest('.col');
@@ -832,12 +895,18 @@ $('main').addEventListener('input',e=>{
   else if(e.target.id==='dy-q'){dq=e.target.value;dyList()}
 });
 $('main').addEventListener('submit',e=>{
-  if(e.target.classList.contains('cadd')){
-    e.preventDefault();const f=e.target,inp=f.querySelector('.cn'),v=inp.value.trim();
+  if(e.target.id==='td-add'){
+    e.preventDefault();const inp=$('td-new'),v=inp.value.trim();
     if(!v){inp.focus();return}
-    const due=f.querySelector('.cd').value,id=newId(),now=Date.now();
-    todo.tasks[id]={id,list:f.dataset.lid,title:v,notes:'',due:/^\d{4}-\d{2}-\d{2}$/.test(due)?due:'',done:false,doneAt:0,parent:'',ts:now,ord:now};
-    mirrorTodo();focusLid=f.dataset.lid;render(true);return;
+    const due=$('td-due').value,id=newId(),now=Date.now();
+    todo.tasks[id]={id,list:todo.lists[0].id,title:v,notes:'',due:/^\d{4}-\d{2}-\d{2}$/.test(due)?due:'',done:false,doneAt:0,parent:'',ts:now,ord:now};
+    mirrorTodo();focusLid=1;render(true);return;
+  }
+  if(e.target.id==='bk-form'){
+    e.preventDefault();const t=$('bk-title').value.trim(),d=$('bk-date').value,err=$('bk-err');
+    if(!t){err.textContent='題名を入力してください。';err.hidden=false;return}
+    if(!d){err.textContent='読んだ日を入力してください。';err.hidden=false;return}
+    books.push({id:newId(),title:t,rate:bkRate,date:d,ts:Date.now()});mirrorBooks();render(true);toast('追加しました');return;
   }
   if(e.target.id!=='rn-form')return;
   e.preventDefault();
@@ -907,7 +976,7 @@ function openEditor(a){
 }
 function closeEditor(){$('sheet').hidden=true;edId=null}
 $('scrim').onclick=closeEditor;$('b-cancel').onclick=closeEditor;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('sheet').hidden)closeEditor();if(!$('ts').hidden)closeTask();if(!$('ls').hidden)closeList()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('sheet').hidden)closeEditor();if(!$('ts').hidden)closeTask();if(!$('bs').hidden)closeBook()});
 function fail(t){const el=$('f-err');el.textContent=t;el.hidden=false;el.scrollIntoView({block:'nearest'})}
 $('form').addEventListener('submit',e=>{
   e.preventDefault();
@@ -984,10 +1053,10 @@ $('bk-ics').onclick=()=>{
   toast(list.length+'件の予定を書き出しました');
 };
 $('bk-export').onclick=()=>{
-  const blob=new Blob([JSON.stringify({app:'koudou-yotei',version:5,events:[...events.values()],diary,runs,todo},null,1)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'koudou-yotei',version:6,events:[...events.values()],diary,runs,todo,books},null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yotei-backup-'+dkey(new Date())+'.json';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast('予定'+events.size+'件、日記'+Object.keys(diary).filter(hasDiary).length+'件、ラン'+Object.keys(runs).length+'件、タスク'+taskArr().length+'件を書き出しました');
+  toast('予定'+events.size+'件、日記'+Object.keys(diary).filter(hasDiary).length+'件、ラン'+Object.keys(runs).length+'件、やること'+taskArr().length+'件、読書'+books.length+'冊を書き出しました');
 };
 $('bk-file').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -1005,7 +1074,9 @@ $('bk-file').addEventListener('change',async e=>{
       for(const id in tt){const t=tt[id];if(t&&typeof t.title==='string'){todo.tasks[id]={id:String(id),list:todo.lists.find(x=>x.id===String(t.list))?String(t.list):todo.lists[0].id,title:t.title,notes:t.notes||'',due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',done:!!t.done,doneAt:Number(t.doneAt)||0,parent:t.parent?String(t.parent):'',ts:Number(t.ts)||Date.now(),ord:t.ord!=null&&isFinite(+t.ord)?+t.ord:undefined};tn++}}
       mirrorTodo();
     }
-    mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件、ラン'+r+'件、タスク'+tn+'件を読み込みました');
+    let bn=0;
+    if(j&&Array.isArray(j.books)){j.books.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate]&&!books.find(x=>x.id===String(b.id))){books.push({id:String(b.id),title:b.title,rate:b.rate,date:b.date,ts:Number(b.ts)||0});bn++}});mirrorBooks()}
+    mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件、ラン'+r+'件、やること'+tn+'件、読書'+bn+'冊を読み込みました');
   }catch(err){toast('読み込めませんでした。バックアップファイルを選んでください')}
 });
 // ===== 起動 =====
