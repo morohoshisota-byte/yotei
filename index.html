@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>行動予定表</title>
-<meta name="theme-color" content="#e6f4ff">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="行動予定表">
@@ -296,6 +296,117 @@ body[data-sec=book] #bg{background-image:url("bg-book.jpg"),url("data:image/svg+
 .wxd .lo{font-size:14px;font-weight:700;color:#1f6fd0;font-variant-numeric:tabular-nums}
 .wxd .p{font-size:10px;color:#1f6fd0;height:13px}
 .wx-m{padding:10px 8px;color:var(--mute);font-size:13px}
+/* ===== NIKE風デザイン (モノトーン + ボルト) ===== */
+body[data-sec]{--accent:#111;--accent-ink:#fff;--sel:rgba(17,17,17,.07);--volt:#d7ff3a;--sun:#d6291f;--line:rgba(17,17,17,.1)}
+body{font-family:"Helvetica Neue",Helvetica,Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;letter-spacing:.005em}
+.top{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:0;gap:10px}
+.r1{gap:4px}
+.r1 h1{font-size:23px;font-weight:800;letter-spacing:-.045em}
+.top .ib{width:34px;height:34px}
+.pill{margin-right:2px}
+.pill{background:#111;color:#fff;border:0;height:32px;padding:0 13px;border-radius:17px;font-weight:700}
+.seg,.sg{background:rgba(255,255,255,.78);border:0;border-radius:999px;padding:4px;box-shadow:0 2px 10px rgba(20,30,50,.08)}
+.seg button,.sg button{height:34px;border-radius:999px;font-weight:700;color:#555;transition:background .2s,color .2s}
+.seg button[aria-selected="true"],.sg button[aria-pressed="true"]{background:#111;color:#fff;box-shadow:none}
+#q,#dy-q{background:#f1f1f1;border:0;border-radius:14px;height:44px}
+.nav{background:rgba(255,255,255,.95);border-top:0;box-shadow:0 -1px 0 rgba(0,0,0,.06)}
+.nav button{color:#9a9fa6;font-size:10px;letter-spacing:.04em;position:relative;gap:2px}
+.nav button[aria-current="true"]{color:#111}
+.nav button[aria-current="true"]::after{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;background:#111}
+#fab{background:#111;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);width:60px;height:60px}
+.panel,.rn-card,.rn-tiles>div,.tq,.bq,.tlist,.tdbar,.wx,.wd,.rn-list{border:0;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(20,30,50,.09)}
+.panel>header{border-bottom:0;padding:14px 18px 6px}
+.panel>header b{font-size:17px;font-weight:800;letter-spacing:-.01em}
+.panel>header button,.wx-h button,.tdbar button,.bkf button{font-weight:800;text-decoration:underline;text-underline-offset:3px;color:#111}
+.li{padding:12px 18px;border-bottom-color:rgba(17,17,17,.06)}
+.li::before{width:5px}
+.lb b{font-weight:700}
+.empty{padding:14px 18px 18px}
+.ah{background:#111;color:#fff;font-size:12px;letter-spacing:.08em;padding:5px 14px;box-shadow:none}
+.mdow{margin:10px 12px 0;border-radius:22px 22px 0 0;border-bottom:0;padding:10px 0 4px;background:rgba(255,255,255,.94);font-weight:700}
+.mcells{margin:0 12px;border-radius:0 0 22px 22px;overflow:hidden;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(20,30,50,.09)}
+.mc{border-right:0;border-bottom:1px solid rgba(17,17,17,.05)}
+.mc .n{font-size:13px;font-weight:700;width:26px;height:26px}
+.mc.sel{background:rgba(215,255,58,.4)}
+.mc.today .n{background:#111;color:#fff}
+.chip{border-left:0;border-radius:6px;padding:0 5px;font-weight:600;background:color-mix(in srgb,var(--c) 85%,#000);color:#fff}
+.ev{border-left:0;border-radius:10px;background:color-mix(in srgb,var(--c) 88%,#000);color:#fff}
+.ev small{color:rgba(255,255,255,.85)}
+.ad .chip{background:color-mix(in srgb,var(--c) 85%,#000);color:#fff}
+.dh.today .dn{background:#111}
+.col.today{background-color:rgba(215,255,58,.12)}
+.tg-top{background:rgba(255,255,255,.96)}
+.wd{margin:0}
+.wd.today{box-shadow:0 8px 24px rgba(20,30,50,.09),inset 5px 0 0 #111}
+.wh .wn{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.wd.today .wn{color:#111}
+.wa{background:#111;color:#fff;width:34px;height:34px}
+.wx{padding:14px 8px 14px}
+.wx-h{padding:0 10px 8px;font-size:15px}
+.wx-h b{font-weight:800}
+.wxd{padding:8px 0;border-radius:16px}
+.wxd.today{background:#111;color:#fff}
+.wxd.today .d,.wxd.today .n{color:#fff}
+.wxd.today .hi{color:#ff9a8a}.wxd.today .lo,.wxd.today .p{color:#8fc7ff}
+.wxd .hi{font-size:17px;font-weight:800}
+.wxd .lo{font-weight:700}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:2px 8px 0;text-shadow:0 1px 10px rgba(255,255,255,.9)}
+.hero b{font-size:64px;line-height:.95;font-weight:800;letter-spacing:-.05em}
+.hero span{font-size:16px;font-weight:800;margin-left:6px}
+.hero em{font-style:normal;font-weight:800;font-size:13px;background:var(--sun);color:#fff;border-radius:999px;padding:5px 12px;text-shadow:none}
+.hero em.ok{background:#111}
+.tq,.bq{padding:14px;gap:10px}
+.tq .cn,.bq .cn,.cadd .cn,.cd,.rn-in input{background:#f1f1f1;border:0;border-radius:14px;height:48px}
+.cd{height:44px}
+.tq .cn:focus,.bq .cn:focus,.cadd .cn:focus,.rn-in input:focus,#dy-text:focus{outline:2px solid #111}
+.primary{background:#111;color:#fff;border-radius:999px;font-weight:800;letter-spacing:.02em;transition:transform .12s}
+.tq .primary,.bq .primary,.rn-in .primary{height:44px;border-radius:999px;padding:0 24px}
+button:active{transform:scale(.97)}
+.tlist{overflow:hidden}
+.tlist .tk{padding:4px 12px 4px 8px;border-bottom-color:rgba(17,17,17,.06)}
+.tt{font-size:16px;font-weight:600}
+.ck .c{width:24px;height:24px;border-color:#111}
+.tk.done .ck .c{background:#111;border-color:#111}
+.tk.done .tt{color:#8a8f96}
+.tdue{background:#efefef;color:#111;font-weight:700;border-radius:999px}
+.tdue.over{background:var(--sun);color:#fff}
+.tdue.now{background:var(--volt);color:#111}
+.tdue.ok{background:transparent;color:#6b7280;box-shadow:inset 0 0 0 1px #cfd3d8}
+.tdbar{border-radius:999px;padding:4px 8px 4px 18px}
+.tdbar b{font-weight:800}
+.rn-card label{font-weight:700;color:#111;font-size:14px}
+.rn-in input{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.rn-tiles>div{padding:14px 14px 12px}
+.rn-tiles small{font-size:11px;font-weight:700;letter-spacing:.04em;color:#6b7280}
+.rn-tiles b{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+.rn-tiles>div:first-child{background:#111}
+.rn-tiles>div:first-child small,.rn-tiles>div:first-child i{color:#b9bec5}
+.rn-tiles>div:first-child b{color:var(--volt)}
+.rr{padding:14px 18px;border-bottom-color:rgba(17,17,17,.06)}
+.rbar{background:rgba(215,255,58,.55)}
+.rr.sel{outline:2px solid #111}
+.rl b{font-weight:800}
+.rk{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.rt{border:2px solid #e5e5e5;border-radius:16px;background:#fff}
+.rt[aria-pressed="true"]{border-color:#111;background:#fff;box-shadow:0 0 0 1px #111}
+#dy-text{border:0;border-radius:22px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px rgba(20,30,50,.09);padding:18px;line-height:1.7}
+.dy-foot,.bkf{background:rgba(255,255,255,.95);border-radius:999px}
+.card{border-radius:28px 28px 0 0}
+.card::before{content:"";align-self:center;width:40px;height:5px;border-radius:3px;background:#d4d4d4;margin:8px 0 0;flex:none}
+.sh-head{border-bottom:0;padding:8px 18px 10px}
+.sh-head h2{font-size:18px;font-weight:800}
+.title{font-size:24px;font-weight:800;letter-spacing:-.02em;border-bottom-color:#111}
+.cat{border-radius:999px;height:36px;font-weight:600}
+.cat[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.cat[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+.row{border-bottom-color:rgba(17,17,17,.08)}
+.danger{border-radius:999px;border-color:var(--sun);color:var(--sun)}
+.danger.arm{background:var(--sun);color:#fff}
+#toast{background:#111;color:#fff;border-radius:999px;font-weight:700;padding:11px 20px}
+.scrim{background:rgba(10,12,16,.55)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel,.wx,.rn>*,.td>*,.wk>*,.mcells{animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.wx{animation-delay:.05s}.panel{animation-delay:.1s}
 </style>
 </head>
 <body data-sec="cal">
@@ -542,7 +653,8 @@ function todoHTML(){
   const all=taskArr();
   const act=all.filter(t=>!t.done).sort((a,b)=>{const p=a.due||'9999',q2=b.due||'9999';return p<q2?-1:p>q2?1:okey(a)-okey(b)});
   const done=all.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
-  let h='<div class="td"><form class="tq" id="td-add" novalidate autocomplete="off"><input class="cn" id="td-new" maxlength="200" placeholder="やることを入力" aria-label="やることを入力"><div class="tq-r"><label class="cdl"><span>期限</span><input type="date" class="cd" id="td-due" aria-label="期限"></label><button class="primary" type="submit">追加</button></div></form>';
+  const ov=act.filter(t=>t.due&&t.due<todayKey()).length;
+  let h='<div class="td"><div class="hero"><div><b>'+act.length+'</b><span>件 残り</span></div>'+(ov?'<em>期限切れ '+ov+'件</em>':(done.length?'<em class="ok">完了 '+done.length+'件</em>':''))+'</div><form class="tq" id="td-add" novalidate autocomplete="off"><input class="cn" id="td-new" maxlength="200" placeholder="やることを入力" aria-label="やることを入力"><div class="tq-r"><label class="cdl"><span>期限</span><input type="date" class="cd" id="td-due" aria-label="期限"></label><button class="primary" type="submit">追加</button></div></form>';
   h+=act.length?'<div class="tlist">'+act.map(cardHTML).join('')+'</div>':'<div class="panel" style="margin:0"><div class="empty">'+(done.length?'すべて完了しました。':'やることはまだありません。上の欄から追加できます。')+'</div></div>';
   if(done.length){
     h+='<div class="tdbar"><b>完了 ('+done.length+')</b><span><button type="button" data-act="tdshow">'+(tdShow?'非表示にする':'表示する')+'</button>'+(tdShow?'<button type="button" class="dg" data-act="tdclear">すべて削除</button>':'')+'</span></div>';
@@ -724,7 +836,7 @@ function updateHeader(){
   else if(view==='todo')t='やること';
   else if(view==='book')t='読書';
   else t=q?'検索結果':'予定一覧';
-  $('ttl').textContent=t;
+  $('ttl').textContent=t;$('ttl').style.fontSize=t.length>9?'19px':'';
   document.body.dataset.sec=sec;
   if(sec==='cal'&&view!=='agenda')lastCal=view;
   $('seg').hidden=sec!=='cal';
