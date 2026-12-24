@@ -505,6 +505,16 @@ button:active{transform:scale(.97)}
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="bk-title">
     <div class="sh-head"><span style="width:60px"></span><h2 id="bk-title">通知・バックアップ</h2><button type="button" class="ghost" id="bk-close">閉じる</button></div>
     <div class="sh-body">
+      <div style="margin:0 0 20px;padding:14px;border-radius:14px;background:#f1f1f1">
+        <b style="font-size:15px">予定をふたりで共有（自動同期）</b>
+        <p class="note" style="margin:6px 0 10px">同じ「接続コード」を入れると、予定表がお互いに自動で同じになります。日記・やること・レシピは共有されません。</p>
+        <input id="sy-code" type="text" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="接続コードを貼り付け" style="width:100%;height:44px;border:0;border-radius:10px;background:#fff;padding:0 12px;font-size:15px">
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="primary" id="sy-on" style="flex:1;height:44px;border-radius:10px">つなぐ</button>
+          <button type="button" class="danger" id="sy-off" style="flex:none;width:96px;height:44px;margin:0;border-radius:10px">解除</button>
+        </div>
+        <p id="sy-st" class="note" style="margin:10px 0 0"></p>
+      </div>
       <p class="note" style="margin:8px 0 14px">予定・日記・ランニング記録・やること・読書はこの端末のブラウザにだけ保存されています。機種変更やブラウザのデータ削除に備えて、ときどき書き出してください。</p>
       <button type="button" class="primary" id="bk-export" style="height:44px;border-radius:10px">すべてのデータを書き出す (ファイル保存)</button>
       <button type="button" class="primary" id="bk-ics" style="height:44px;border-radius:10px;margin-top:12px">通知つき予定をカレンダーに追加 (.ics)</button>
@@ -847,8 +857,8 @@ addEventListener('pagehide',dyFlush);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)dyFlush()});
 function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},2600)}
 function mirror(){try{localStorage.setItem(LS,JSON.stringify([...events.values()]))}catch(e){toast('保存できませんでした。ブラウザの保存領域を確認してください')}}
-function saveEvent(ev){events.set(ev.id,ev);mirror();render(true)}
-function removeEvent(id){events.delete(id);mirror();render(true)}
+function saveEvent(ev){ev.u=Date.now();events.set(ev.id,ev);mirror();synSoon();render(true)}
+function removeEvent(id){events.delete(id);tomb[id]=Date.now();synSaveTomb();mirror();synSoon();render(true)}
 
 // ===== 描画 =====
 function dayTitle(d){return (d.getMonth()+1)+'月'+d.getDate()+'日('+DAYS[d.getDay()]+')'}
@@ -1205,7 +1215,7 @@ $('b-del').addEventListener('click',()=>{
 });
 
 // ===== バックアップ =====
-function openBk(){$('bk').hidden=false}
+function openBk(){$('bk').hidden=false;synUI()}
 function closeBk(){$('bk').hidden=true}
 $('b-menu').onclick=openBk;$('bk-close').onclick=closeBk;$('bk-scrim').onclick=closeBk;
 // ===== 通知つきカレンダー書き出し (.ics) =====
@@ -1284,6 +1294,71 @@ $('bk-file').addEventListener('change',async e=>{
     if(j&&Array.isArray(j.books)){j.books.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate]&&!books.find(x=>x.id===String(b.id))){books.push({id:String(b.id),title:b.title,rate:b.rate,date:b.date,ts:Number(b.ts)||0});bn++}});mirrorBooks()}
     mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件、ラン'+r+'件、やること'+tn+'件、読書'+bn+'冊を読み込みました');
   }catch(err){toast('読み込めませんでした。バックアップファイルを選んでください')}
+});
+// ===== 予定の共有 (自動同期: Firebase Realtime Database) =====
+const LSS=LS.replace('events.v1','sync.v1'),LSTB=LS.replace('events.v1','tomb.v1');
+let syn=null,tomb={},synBusy=false,synTimer=null;
+try{syn=JSON.parse(localStorage.getItem(LSS)||'null')}catch(e){}
+try{tomb=JSON.parse(localStorage.getItem(LSTB)||'{}')||{}}catch(e){}
+const synKey=id=>String(id).replace(/[.$#\[\]\/]/g,'_');
+function synSaveTomb(){try{localStorage.setItem(LSTB,JSON.stringify(tomb))}catch(e){}}
+function synParse(code){
+  code=String(code||'').trim();const i=code.indexOf('#');if(i<0)return null;
+  const url=code.slice(0,i).trim().replace(/\/+$/,''),room=code.slice(i+1).trim();
+  if(!/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(url)||!/^[A-Za-z0-9_-]{12,}$/.test(room))return null;
+  return {url,room};
+}
+let synLast='';
+function synSt(t){synLast=t;const el=$('sy-st');if(el)el.textContent=t}
+function synSoon(){if(!syn)return;clearTimeout(synTimer);synTimer=setTimeout(synRun,1200)}
+async function synRun(){
+  if(!syn||synBusy)return;synBusy=true;
+  try{
+    const base=syn.url+'/rooms/'+syn.room+'/events.json';
+    const r=await fetch(base+'?_='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);
+    const rem=(await r.json())||{};
+    let changed=false,tchg=false;const now=Date.now(),up={};
+    events.forEach(e=>{if(!e.u){e.u=now;changed=true}});
+    for(const k in rem){
+      const v=rem[k];if(!v||typeof v!=='object'||typeof v.u!=='number')continue;
+      const id=v.id?String(v.id):k,loc=events.get(id),tu=tomb[id]||0;
+      if(v.del){
+        if(loc&&(loc.u||0)<v.u){events.delete(id);changed=true}
+        if(tu<v.u){tomb[id]=v.u;tchg=true}
+      }else if(v.start&&v.title!=null){
+        if(tu>=v.u)continue;
+        if(!loc||(loc.u||0)<v.u){events.set(id,Object.assign({},v,{id}));changed=true}
+      }
+    }
+    events.forEach((e,id)=>{const v=rem[synKey(id)];if(!v||(v.u||0)<e.u)up[synKey(id)]=e});
+    for(const id in tomb){const v=rem[synKey(id)];if(!v||(v.u||0)<tomb[id])up[synKey(id)]={id,del:true,u:tomb[id]}}
+    if(Object.keys(up).length){
+      const w=await fetch(base,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(up)});
+      if(!w.ok)throw new Error('http '+w.status);
+    }
+    if(tchg)synSaveTomb();
+    if(changed){mirror();if(secOf(view)==='cal'&&$('sheet').hidden)render(true)}
+    synSt('同期しました '+hm(new Date()));
+  }catch(e){synSt('つながりませんでした（ネットを確認してください）')}
+  synBusy=false;
+}
+function synUI(){
+  const c=$('sy-code');if(c)c.value=syn?syn.url+'#'+syn.room:'';
+  synSt(syn?(synLast||'つながっています'):'まだつながっていません');
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)synRun()});
+setInterval(()=>{if(!document.hidden)synRun()},20000);
+setTimeout(synRun,900);
+document.addEventListener('click',e=>{
+  if(e.target.id==='sy-on'){
+    const c=synParse($('sy-code').value);
+    if(!c){toast('接続コードが正しくありません');synSt('コードを確認してください');return}
+    syn=c;try{localStorage.setItem(LSS,JSON.stringify(c))}catch(er){}
+    synSt('つないでいます…');synBusy=false;synRun();
+  }else if(e.target.id==='sy-off'){
+    syn=null;try{localStorage.removeItem(LSS)}catch(er){}
+    $('sy-code').value='';synSt('共有を解除しました（この端末の予定はそのまま残ります）');
+  }
 });
 // ===== 起動 =====
 loadLocal();render(false);
