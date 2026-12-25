@@ -1113,7 +1113,7 @@ $('seg').addEventListener('click',e=>{
 });
 $('nav').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  closeSearch(true);const sc=b.dataset.sec;view=sc==='cal'?lastCal:sc;render(false);
+  closeSearch(true);const sc=b.dataset.sec;if(sc==='diary'&&view!=='diary')dyTab='mine';view=sc==='cal'?lastCal:sc;render(false);
 });
 function openSearch(){prevView=view==='agenda'?prevView:view;$('sbar').hidden=false;view='agenda';render(false);$('q').focus()}
 function closeSearch(silent){if($('sbar').hidden)return;$('sbar').hidden=true;$('q').value='';q='';if(!silent){view=prevView;render(false)}else updateHeader()}
