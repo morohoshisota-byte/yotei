@@ -1525,5 +1525,19 @@ loadLocal();render(false);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
-<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0;document.addEventListener("touchend",function(x){var n=Date.now();if(n-_lt<350)x.preventDefault();_lt=n},{passive:false});</script></body>
+<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0;document.addEventListener("touchend",function(x){var n=Date.now();if(n-_lt<350)x.preventDefault();_lt=n},{passive:false});</script><script>
+(function(){
+function cnt(){try{var k=todayKey();return taskArr().filter(function(t){return !t.done&&t.due&&t.due<=k}).length}catch(e){return 0}}
+function setB(){var n=cnt();try{if(navigator.setAppBadge){if(n>0)navigator.setAppBadge(n);else navigator.clearAppBadge()}}catch(e){}}
+window.updBadge=setB;
+var _m=window.mirrorTodo;
+if(typeof _m==="function"){window.mirrorTodo=function(){var r=_m.apply(this,arguments);setB();return r}}
+function ask(){try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission().then(setB)}catch(e){}document.removeEventListener("click",ask,true)}
+document.addEventListener("click",ask,true);
+document.addEventListener("visibilitychange",setB);
+window.addEventListener("pagehide",setB);
+setInterval(setB,30000);
+setTimeout(setB,800);
+})();
+</script></body>
 </html>
