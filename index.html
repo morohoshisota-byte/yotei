@@ -482,6 +482,66 @@ button:active{transform:scale(.97)}
 .rxpk button{font-size:26px;padding:4px 6px;background:none}
 .rxpop{position:absolute;left:50%;top:45%;font-size:84px;line-height:1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3);animation:rxPop .85s ease-out forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
 @keyframes rxPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}55%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.1)}}
+</style><style id="apple">
+/* ===== Apple (iOS) style ===== */
+:root{--bg:#f2f2f7;--ab:#007aff;--ar:#ff3b30;--g2:#8e8e93;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif}
+html,body{background:#f2f2f7!important}
+#bg,body[data-sec] #bg{background:#f2f2f7!important;background-image:none!important}
+body{font-family:var(--sf)!important;color:#000;letter-spacing:0}
+body[data-sec]{--accent:#007aff;--accent-ink:#fff;--sel:rgba(0,122,255,.1);--sun:#ff3b30;--line:rgba(60,60,67,.14)}
+/* header: large title */
+.top{background:rgba(242,242,247,.8)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px)!important;backdrop-filter:saturate(1.8) blur(20px)!important;border-bottom:0!important;box-shadow:none!important;gap:6px}
+.r1 h1{font-family:var(--sf)!important;font-size:27px;font-weight:700!important;letter-spacing:0!important;color:#000}
+.top .ib{color:var(--ab)!important}
+.pill{background:transparent!important;color:var(--ab)!important;border:0!important;box-shadow:none!important;font-weight:600!important;font-size:16px!important;padding:0 8px!important;height:32px}
+/* segmented control */
+.seg,.sg,.dytabs{background:rgba(118,118,128,.12)!important;border:0!important;border-radius:9px!important;padding:2px!important;box-shadow:none!important}
+.seg button,.sg button,.dytabs button{height:30px!important;border-radius:7px!important;font-size:13px!important;font-weight:500!important;color:#000!important;background:transparent!important;box-shadow:none!important;letter-spacing:0!important}
+.seg button[aria-selected="true"],.sg button[aria-pressed="true"],.dytabs button[aria-selected="true"]{background:#fff!important;color:#000!important;font-weight:600!important;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04)!important}
+/* cards */
+.panel,.rn-card,.rn-tiles>div,.tq,.bq,.tlist,.tdbar,.wx,.wd,.rn-list,.ag,.tk,.rc,.rcc,.tg-top,.mcells,.mdow,.dy-f,.xdc,.xdm{background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:none!important}
+.mdow{border-radius:16px 16px 0 0!important}
+.mcells{border-radius:0 0 16px 16px!important;overflow:hidden}
+.panel>header b,.wx-h b,.tdbar b{font-size:17px!important;font-weight:600!important;letter-spacing:0!important}
+.panel>header button,.wx-h button,.tdbar button,.bkf button{color:var(--ab)!important;text-decoration:none!important;font-weight:500!important;font-size:15px!important}
+/* calendar */
+.mdow>*,.dh span{font-size:11px!important;font-weight:600!important;color:var(--g2)!important;letter-spacing:.2px}
+.mc{border-color:rgba(60,60,67,.1)!important}
+.mc .n,.dh .dn{font-size:17px!important;font-weight:400!important;color:#000}
+.mc .n.su,.dh.su .dn{color:#000!important}
+.mc.out .n{color:#c7c7cc!important}
+.mc.today{background:transparent!important}
+.mc.today .n,.dh.today .dn{background:var(--ar)!important;color:#fff!important;border-radius:50%!important;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:600!important}
+.mc.sel{background:rgba(0,122,255,.08)!important;box-shadow:none!important}
+.chip{border-radius:5px!important;font-size:10px!important;font-weight:600}
+.ev{border-radius:8px!important}
+.li{border-radius:0!important}
+.lt{font-weight:600}
+/* todo */
+.hero b{font-size:56px!important;font-weight:700!important;letter-spacing:-1px}
+.hero span{font-size:15px!important;color:var(--g2)!important;font-weight:500!important}
+.tdue{border-radius:8px!important;font-weight:500!important;background:rgba(118,118,128,.12)!important;color:var(--g2)!important}
+.tdue.over{background:rgba(255,59,48,.12)!important;color:var(--ar)!important}
+.tdue.now{background:rgba(255,149,0,.15)!important;color:#c93400!important}
+/* buttons */
+.primary{background:var(--ab)!important;color:#fff!important;border-radius:12px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.ghost{background:rgba(0,122,255,.1)!important;color:var(--ab)!important;border:0!important;border-radius:12px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.danger{border-radius:12px!important}
+#fab{background:var(--ab)!important;color:#fff!important;border-radius:50%!important;width:56px!important;height:56px!important;box-shadow:0 6px 16px rgba(0,122,255,.4)!important}
+#q,#dy-q,#td-new,input[type=text],input[type=search],input[type=date],input[type=time],textarea,select{background:rgba(118,118,128,.12)!important;border:0!important;border-radius:10px!important;color:#000}
+#dy-text{background:#fff!important;border-radius:16px!important}
+/* nav */
+.nav{background:rgba(249,249,249,.88)!important;-webkit-backdrop-filter:saturate(1.8) blur(20px)!important;backdrop-filter:saturate(1.8) blur(20px)!important;border-top:.5px solid rgba(60,60,67,.29)!important;box-shadow:none!important}
+.nav button{color:var(--g2)!important;font-size:10px!important;font-weight:500!important;letter-spacing:0!important}
+.nav button[aria-current="true"]{color:var(--ab)!important}
+.nav button[aria-current="true"]::after{display:none!important}
+.nav button svg{stroke-width:1.8}
+.wa{background:rgba(0,122,255,.12)!important;color:var(--ab)!important;border-radius:50%!important}
+/* sheets */
+.card{border-radius:14px 14px 0 0!important;background:#f2f2f7!important}
+.card::before{background:rgba(60,60,67,.3)!important}
+.sh-head h2{font-size:17px;font-weight:600}
+.sh-head button{color:var(--ab)!important}
 </style></head>
 <body data-sec="cal">
 <div id="splash" aria-hidden="true"><div class="sp-glow"></div><svg class="sp-star" viewBox="0 0 100 100"><path class="sp-line" pathLength="1" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/><path class="sp-fill" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/></svg><div class="sp-t"><div class="l1"><span class="" style="--i:0">丸</span><span class="" style="--i:1">く</span><span class="" style="--i:2">な</span><span class="" style="--i:3">る</span><span class="" style="--i:4">な</span><span class="" style="--i:5">、</span></div><div class="l2"><span class="s" style="--i:0">星</span><span class="s" style="--i:1">に</span><span class="s" style="--i:2">な</span><span class="s" style="--i:3">れ</span></div></div><div class="sp-bar"></div></div>
@@ -1011,13 +1071,41 @@ async function wxFetch(force){
   }catch(e){wxErr=true}
   wxBusy=false;wxPaint();
 }
+// 現在地 → 市区町村名 (足立区 / 前橋市 など)
+const MUNI=/[市区町村]$/;
+async function wxMuni(lat,lon){
+  const get=async(u)=>{const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(tm)}};
+  // 1) BigDataCloud (登録不要)
+  try{
+    const j=await get('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage=ja');
+    const adm=((j.localityInfo&&j.localityInfo.administrative)||[]).filter(a=>a&&a.name&&MUNI.test(a.name)&&!/(都|道|府|県)$/.test(a.name)).sort((a,b)=>(a.adminLevel||0)-(b.adminLevel||0));
+    let names=adm.map(a=>a.name.replace(/\s/g,''));
+    if(j.city&&MUNI.test(j.city))names.push(j.city);
+    names=names.filter((x,i)=>names.indexOf(x)===i);
+    if(names.length){
+      const last=names[names.length-1];
+      const parent=names.find(x=>x!==last&&/市$/.test(x)&&/区$/.test(last));
+      return parent?parent+last:last;
+    }
+  }catch(e){}
+  // 2) OpenStreetMap Nominatim (予備)
+  try{
+    const j=await get('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=ja&lat='+lat+'&lon='+lon);
+    const a=j.address||{};
+    const c=[a.city_district,a.city,a.town,a.village,a.municipality,a.county].filter(x=>x&&MUNI.test(x));
+    if(c.length)return c[0];
+  }catch(e){}
+  return '';
+}
 function wxLocate(){
   if(!navigator.geolocation){toast('この端末では現在地を使えません');return}
   toast('現在地を確認しています…');
   navigator.geolocation.getCurrentPosition(p=>{
-    loc={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:'現在地'};
+    const rl=p.coords.latitude,ro=p.coords.longitude;
+    loc={lat:Math.round(rl*100)/100,lon:Math.round(ro*100)/100,name:'現在地'};
     try{localStorage.setItem(LSL,JSON.stringify(loc))}catch(e){}
     wx=null;wxPaint();wxFetch(true);
+    wxMuni(rl,ro).then(n=>{if(n){loc.name=n;try{localStorage.setItem(LSL,JSON.stringify(loc))}catch(e){}wxPaint()}});
   },()=>toast('現在地を取得できませんでした。位置情報の許可を確認してください'),{timeout:10000,maximumAge:6e5});
 }
 function weekStart(d){return addDays(sod(d),-((d.getDay()+6)%7))}
@@ -1596,6 +1684,19 @@ document.addEventListener("visibilitychange",setB);
 window.addEventListener("pagehide",setB);
 setInterval(setB,30000);
 setTimeout(setB,800);
+})();
+</script><script>
+(function(){
+var h=document.getElementById('ttl');if(!h)return;
+function fit(){
+  var fs=27;h.style.fontSize=fs+'px';
+  while(h.scrollWidth>h.clientWidth+0.5&&fs>12){fs-=1;h.style.fontSize=fs+'px'}
+}
+window.fitTitle=fit;
+new MutationObserver(fit).observe(h,{childList:true,characterData:true,subtree:true});
+window.addEventListener('resize',fit);
+['b-prev','b-next','b-today'].forEach(function(i){var b=document.getElementById(i);if(b)new MutationObserver(fit).observe(b,{attributes:true,attributeFilter:['hidden']})});
+setTimeout(fit,300);
 })();
 </script></body>
 </html>
