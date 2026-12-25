@@ -466,7 +466,23 @@ button:active{transform:scale(.97)}
 @keyframes spBar{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
-<style>html,body,button,.nb,#nav *{touch-action:manipulation}</style></head>
+<style>html,body,button,.nb,#nav *{touch-action:manipulation}</style><style id="rx-css">
+.xdm{position:relative}
+.xdt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.xdg img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.rx{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rx button,.rxpk button{font-size:14px;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(17,17,17,.06);color:inherit}
+.rx .rxh{font-size:24px;padding:0 6px 0 0;background:none;color:#8a8f98;transition:transform .15s}
+.rx .rxh.on{color:#e0245e}
+.rx .rxh:active{transform:scale(1.25)}
+.rx .rxp{font-size:15px;padding:5px 9px;color:#666}
+.rx .rxc.me{box-shadow:inset 0 0 0 1.5px #e0245e;background:rgba(224,36,94,.08)}
+.rxpk{display:flex;gap:2px;margin-top:8px;padding:4px 8px;background:#fff;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.18);width:max-content;max-width:100%}
+.rxpk[hidden]{display:none}
+.rxpk button{font-size:26px;padding:4px 6px;background:none}
+.rxpop{position:absolute;left:50%;top:45%;font-size:84px;line-height:1;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.3);animation:rxPop .85s ease-out forwards;filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}
+@keyframes rxPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}55%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(1.1)}}
+</style></head>
 <body data-sec="cal">
 <div id="splash" aria-hidden="true"><div class="sp-glow"></div><svg class="sp-star" viewBox="0 0 100 100"><path class="sp-line" pathLength="1" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/><path class="sp-fill" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/></svg><div class="sp-t"><div class="l1"><span class="" style="--i:0">丸</span><span class="" style="--i:1">く</span><span class="" style="--i:2">な</span><span class="" style="--i:3">る</span><span class="" style="--i:4">な</span><span class="" style="--i:5">、</span></div><div class="l2"><span class="s" style="--i:0">星</span><span class="s" style="--i:1">に</span><span class="s" style="--i:2">な</span><span class="s" style="--i:3">れ</span></div></div><div class="sp-bar"></div></div>
 <script>(function(){var el=document.getElementById('splash');if(!el)return;var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},650)}setTimeout(end,2500);el.addEventListener('click',end)})();</script>
@@ -1440,12 +1456,13 @@ async function xdLoad(){
   try{
     const r=await fetch(xdBase()+'/xd.json?orderBy=%22%24key%22&limitToLast=30&_='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('x');
     const o=(await r.json())||{};xdCache=o;
+    try{const rr=await fetch(xdBase()+'/xdr.json?_='+Date.now(),{cache:'no-store'});xdRx=rr.ok?((await rr.json())||{}):{}}catch(e2){xdRx={}}
     const list=Object.values(o).filter(x=>x&&x.id).sort((a,b)=>b.ts-a.ts);
     if(!list.length){el.innerHTML='<div class="empty">まだ交換日記はありません。最初の1通を送ってみましょう。</div>';return}
     el.innerHTML=list.map(x=>{const mine=x.f===xdUid;
-      return '<div class="xdm '+(mine?'mine':'other')+'"><div class="xdh">'+esc(x.n||'')+' ・ '+xdFmt(x.ts)+(mine?' <button type="button" data-xdel="'+x.id+'">削除</button>':'')+'</div>'
+      return '<div class="xdm '+(mine?'mine':'other')+'" data-xid="'+x.id+'"><div class="xdh">'+esc(x.n||'')+' ・ '+xdFmt(x.ts)+(mine?' <button type="button" data-xdel="'+x.id+'">削除</button>':'')+'</div>'
        +(x.t?'<div class="xdt">'+esc(x.t)+'</div>':'')
-       +((x.ph&&x.ph.length)?'<div class="xdg">'+x.ph.map((p,i)=>'<img alt="" data-xph="'+x.id+':'+i+'" src="'+p+'">').join('')+'</div>':'')+'</div>'}).join('');
+       +((x.ph&&x.ph.length)?'<div class="xdg">'+x.ph.map((p,i)=>'<img alt="" data-xph="'+x.id+':'+i+'" src="'+p+'">').join('')+'</div>':'')+'<div class="rxw" data-rxw="'+x.id+'">'+rxHTML(x.id)+'</div></div>'}).join('');
   }catch(e){el.innerHTML='<div class="empty">読み込めませんでした。ネットにつながっているか確認してください。</div>'}
 }
 function xdHTML(){
@@ -1488,7 +1505,7 @@ async function xdSend(){
 }
 async function xdDel(id){
   if(!confirm('この交換日記を削除しますか？（相手の画面からも消えます）'))return;
-  try{const b={};b['xd/'+id]=null;b['xdm/'+id]=null;
+  try{const b={};b['xd/'+id]=null;b['xdm/'+id]=null;b['xdr/'+id]=null;
     const w=await fetch(xdBase()+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
     if(!w.ok)throw new Error('x');toast('削除しました');xdPoll();
   }catch(e){toast('削除できませんでした')}
@@ -1505,7 +1522,7 @@ document.addEventListener('click',e=>{
   if(t.id==='xd-send'){xdSend();return}
   const rm=t.closest('[data-xdrm]');if(rm){xdDraft.splice(+rm.dataset.xdrm,1);xdPv();return}
   const dl=t.closest('[data-xdel]');if(dl){xdDel(dl.dataset.xdel);return}
-  const ph=t.closest('[data-xph]');if(ph){xdViewer(ph.src);return}
+  const ph=t.closest('[data-xph]');if(ph){xdTap(ph,()=>xdViewer(ph.src));return}
   if(t.id==='xdn'){view='diary';dyTab='xd';render(false);return}
   if(t.id==='sy-on')setTimeout(xdPoll,2200);
 });
@@ -1516,6 +1533,47 @@ document.addEventListener('change',async e=>{
     try{xdDraft.push(await xdShrink(f))}catch(err){toast('写真を読み込めませんでした')}}
   xdPv();
 });
+
+// ===== リアクション (インスタ風) =====
+let xdRx={};
+const RXE=['❤️','😂','😮','😢','👏','🔥'];
+function rxHTML(id){
+  const o=xdRx[id]||{},cnt={};
+  for(const u in o){const e=o[u];if(e)cnt[e]=(cnt[e]||0)+1}
+  const me=o[xdUid]||'';
+  let h='<button type="button" class="rxh'+(me?' on':'')+'" data-rxh="'+id+'" aria-label="いいね">'+(me||'♡')+'</button><button type="button" class="rxp" data-rxo="'+id+'" aria-label="リアクションを選ぶ">＋</button>';
+  for(const e in cnt)h+='<button type="button" class="rxc'+(e===me?' me':'')+'" data-rxs="'+id+'" data-e="'+e+'">'+e+' '+cnt[e]+'</button>';
+  return '<div class="rx">'+h+'</div><div class="rxpk" hidden>'+RXE.map(e=>'<button type="button" data-rxs="'+id+'" data-e="'+e+'">'+e+'</button>').join('')+'</div>';
+}
+function rxRender(id){const w=document.querySelector('[data-rxw="'+id+'"]');if(w)w.innerHTML=rxHTML(id)}
+async function xdReact(id,e,force){
+  const o=xdRx[id]=xdRx[id]||{},cur=o[xdUid]||'';
+  const nv=(cur===e&&!force)?'':e;
+  if(nv)o[xdUid]=nv;else delete o[xdUid];
+  rxRender(id);
+  try{const b={};b['xdr/'+id+'/'+xdUid]=nv||null;
+    const w=await fetch(xdBase()+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+    if(!w.ok)throw new Error('x');
+  }catch(er){toast('反応を送れませんでした')}
+}
+function xdPop(m){const p=document.createElement('span');p.className='rxpop';p.textContent='❤️';m.appendChild(p);setTimeout(()=>p.remove(),900)}
+let xdLastTap={el:null,t:0,tm:0};
+function xdTap(el,single){
+  const now=Date.now();
+  if(xdLastTap.el===el&&now-xdLastTap.t<320){
+    clearTimeout(xdLastTap.tm);xdLastTap={el:null,t:0,tm:0};
+    const m=el.closest('.xdm');if(m){xdReact(m.dataset.xid,'❤️',true);xdPop(m)}return;
+  }
+  clearTimeout(xdLastTap.tm);
+  xdLastTap={el:el,t:now,tm:single?setTimeout(single,320):0};
+}
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const h=t.closest('[data-rxh]');if(h){const id=h.dataset.rxh,cur=(xdRx[id]||{})[xdUid];xdReact(id,cur||'❤️',false);return}
+  const o=t.closest('[data-rxo]');if(o){const pk=o.closest('.rxw').querySelector('.rxpk');if(pk)pk.hidden=!pk.hidden;return}
+  const sbtn=t.closest('[data-rxs]');if(sbtn){xdReact(sbtn.dataset.rxs,sbtn.dataset.e,false);return}
+  const tx=t.closest('.xdt');if(tx){xdTap(tx,null);return}
+});
 (function(){const b=document.createElement('button');b.id='xdn';b.type='button';b.hidden=true;document.body.appendChild(b)})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)xdPoll()});
 setInterval(()=>{if(!document.hidden)xdPoll()},20000);
@@ -1525,7 +1583,7 @@ loadLocal();render(false);
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
-<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});var _lt=0;document.addEventListener("touchend",function(x){var n=Date.now();if(n-_lt<350)x.preventDefault();_lt=n},{passive:false});</script><script>
+<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(x){x.preventDefault()})});</script><script>
 (function(){
 function cnt(){try{var k=todayKey();return taskArr().filter(function(t){return !t.done&&t.due&&t.due<=k}).length}catch(e){return 0}}
 function setB(){var n=cnt();try{if(navigator.setAppBadge){if(n>0)navigator.setAppBadge(n);else navigator.clearAppBadge()}}catch(e){}}
