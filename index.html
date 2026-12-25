@@ -520,11 +520,15 @@ body[data-sec]{--accent:#007aff;--accent-ink:#fff;--sel:rgba(0,122,255,.1);--sun
 .rn-tiles>div:first-child b{color:#000!important}
 .rn-tiles>div:first-child small,.rn-tiles>div:first-child i{color:#8e8e93!important}
 .rbar{background:rgba(0,0,0,.14)!important}
+.xdm.mine{background:#d6e9ff!important;color:#000!important}
+.xdm.other{background:#fff!important;color:#000!important}
+.xdm .xdh,.xdm .xdt,.xdm .xdh button{color:#000!important}
 /* sheets */
 .card{border-radius:14px 14px 0 0!important;background:#f2f2f7!important}
 .card::before{background:rgba(60,60,67,.3)!important}
 .sh-head h2{font-size:17px;font-weight:600}
 .sh-head button{color:var(--ab)!important}
+.sh-head .primary{color:#fff!important;background:var(--ab)!important;padding:0 16px;min-width:64px;height:36px;font-size:15px;font-weight:600;white-space:nowrap}
 </style><style id="apsplash">
 #splash{position:fixed;inset:0;z-index:1000;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -588,7 +592,7 @@ body[data-sec]{--accent:#007aff;--accent-ink:#fff;--sel:rgba(0,122,255,.1);--sun
     <div class="sh-head">
       <button type="button" class="ghost" id="b-cancel">キャンセル</button>
       <h2 id="sh-title">新しい予定</h2>
-      <button type="submit" class="primary">保存</button>
+      <button type="submit" class="primary">追加</button>
     </div>
     <div class="sh-body">
       <input id="f-title" class="title" placeholder="件名を追加" maxlength="120" aria-label="件名">
@@ -1318,7 +1322,7 @@ function fillSheet(v){
   $('f-err').hidden=true;
   $('f-note').hidden=!(edId&&($('f-repeat').value!=='none'));
   $('b-del').hidden=!edId;$('b-del').textContent='この予定を削除';$('b-del').classList.remove('arm');delArm=0;
-  $('sh-title').textContent=edId?'予定の編集':'新しい予定';
+  $('sh-title').textContent=edId?'予定の編集':'新しい予定';{const sb=document.querySelector('#form .sh-head .primary');if(sb)sb.textContent=edId?'保存':'追加'}
 }
 function readSheet(){
   return {id:edId,cat:edCat,title:$('f-title').value,allDay:$('f-allday').checked,sd:$('f-sd').value,st:$('f-st').value,ed:$('f-ed').value,et:$('f-et').value,repeat:$('f-repeat').value,until:$('f-until').value,place:$('f-place').value,notes:$('f-notes').value,remind:$('f-remind').checked};
