@@ -1562,8 +1562,8 @@ async function xdLoad(force){
     if(!list.length){el.innerHTML='<div class="empty">まだ交換日記はありません。最初の1通を送ってみましょう。</div>';return}
     el.innerHTML=list.map(x=>{const mine=x.f===xdUid;
       return '<div class="xdm '+(mine?'mine':'other')+'" data-xid="'+x.id+'"><div class="xdh">'+esc(x.n||'')+' ・ '+xdFmt(x.ts)+(x.e?' ・ 編集済み':'')+(mine?' <button type="button" data-xedit="'+x.id+'">編集</button> <button type="button" data-xdel="'+x.id+'">削除</button>':'')+'</div>'
-       +((xdEditing&&xdEditing.id===x.id)?'<textarea class="xde" id="xd-edit">'+esc(xdEditing.val)+'</textarea><div class="xdeb"><button type="button" class="primary" data-xesave="'+x.id+'">保存</button><button type="button" class="ghost" data-xecancel="1">キャンセル</button></div>':(x.t?'<div class="xdt">'+esc(x.t)+'</div>':''))
-       +((x.ph&&x.ph.length)?'<div class="xdg">'+x.ph.map((p,i)=>'<img alt="" data-xph="'+x.id+':'+i+'" src="'+p+'">').join('')+'</div>':'')+'<div class="rxw" data-rxw="'+x.id+'">'+rxHTML(x.id)+'</div></div>'}).join('');
+       +((xdEditing&&xdEditing.id===x.id)?'<textarea class="xde" id="xd-edit">'+esc(xdEditing.val)+'</textarea><div class="xdp xdep">'+xdEditing.ph.map((p,i)=>'<span><img alt="" src="'+p+'"><button type="button" data-xerm="'+i+'" aria-label="写真を外す">×</button></span>').join('')+'</div><input id="xd-efile" type="file" accept="image/*" multiple hidden><div class="xdeb"><button type="button" class="ghost" data-xeadd="1">写真を追加</button></div><div class="xdeb"><button type="button" class="primary" data-xesave="'+x.id+'">保存</button><button type="button" class="ghost" data-xecancel="1">キャンセル</button></div>':(x.t?'<div class="xdt">'+esc(x.t)+'</div>':''))
+       +((x.ph&&x.ph.length&&!(xdEditing&&xdEditing.id===x.id))?'<div class="xdg">'+x.ph.map((p,i)=>'<img alt="" data-xph="'+x.id+':'+i+'" src="'+p+'">').join('')+'</div>':'')+'<div class="rxw" data-rxw="'+x.id+'">'+rxHTML(x.id)+'</div></div>'}).join('');
   }catch(e){el.innerHTML='<div class="empty">読み込めませんでした。ネットにつながっているか確認してください。</div>'}
 }
 function xdHTML(){
@@ -1607,10 +1607,11 @@ async function xdSend(){
 async function xdEditSave(id){
   const x=xdCache&&xdCache[id];if(!x||x.f!==xdUid||!xdEditing||xdEditing.id!==id)return;
   const v=xdEditing.val.trim();
-  if(!v&&!(x.ph&&x.ph.length)){toast('本文を入れてください');return}
-  if(v===(x.t||'')){xdEditing=null;xdLoad(true);return}
+  const ph=xdEditing.ph;
+  if(!v&&!ph.length){toast('本文か写真を入れてください');return}
+  if(v===(x.t||'')&&JSON.stringify(ph)===JSON.stringify(x.ph||[])){xdEditing=null;xdLoad(true);return}
   try{
-    const b={};b['xd/'+id+'/t']=v;b['xd/'+id+'/e']=Date.now();
+    const b={};b['xd/'+id+'/t']=v;b['xd/'+id+'/ph']=ph.length?ph:null;b['xd/'+id+'/e']=Date.now();
     const w=await fetch(xdBase()+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
     if(!w.ok)throw new Error('x');
     xdEditing=null;toast('編集しました');await xdLoad(true);
@@ -1635,7 +1636,9 @@ document.addEventListener('click',e=>{
   if(t.id==='xd-send'){xdSend();return}
   const rm=t.closest('[data-xdrm]');if(rm){xdDraft.splice(+rm.dataset.xdrm,1);xdPv();return}
   const dl=t.closest('[data-xdel]');if(dl){xdDel(dl.dataset.xdel);return}
-  const ed=t.closest('[data-xedit]');if(ed){const x=xdCache&&xdCache[ed.dataset.xedit];if(x){xdEditing={id:x.id,val:x.t||''};xdLoad(true).then(()=>{const a=$('xd-edit');if(a){a.focus();a.setSelectionRange(a.value.length,a.value.length)}})}return}
+  const ed=t.closest('[data-xedit]');if(ed){const x=xdCache&&xdCache[ed.dataset.xedit];if(x){xdEditing={id:x.id,val:x.t||'',ph:(x.ph||[]).slice()};xdLoad(true).then(()=>{const a=$('xd-edit');if(a){a.focus();a.setSelectionRange(a.value.length,a.value.length)}})}return}
+  const er=t.closest('[data-xerm]');if(er&&xdEditing){xdEditing.ph.splice(+er.dataset.xerm,1);xdLoad(true);return}
+  if(t.closest('[data-xeadd]')){const f=$('xd-efile');if(f)f.click();return}
   const es=t.closest('[data-xesave]');if(es){xdEditSave(es.dataset.xesave);return}
   if(t.closest('[data-xecancel]')){xdEditing=null;xdLoad(true);return}
   const ph=t.closest('[data-xph]');if(ph){xdTap(ph,()=>xdViewer(ph.src));return}
@@ -1644,6 +1647,11 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{if(e.target.id==='xd-edit'&&xdEditing)xdEditing.val=e.target.value});
 document.addEventListener('change',async e=>{
+  if(e.target.id==='xd-efile'&&xdEditing){
+    const fs=[...e.target.files];e.target.value='';
+    for(const f of fs){if(xdEditing.ph.length>=3){toast('写真は3枚までです');break}
+      try{xdEditing.ph.push(await xdShrink(f))}catch(err){toast('写真を読み込めませんでした')}}
+    xdLoad(true);return}
   if(e.target.id!=='xd-file')return;
   const fs=[...e.target.files];e.target.value='';
   for(const f of fs){if(xdDraft.length>=3){toast('写真は1回に3枚までです');break}
