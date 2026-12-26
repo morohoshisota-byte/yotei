@@ -60,6 +60,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .xdg img:only-child{grid-column:1/-1;aspect-ratio:4/3}
 #xv{position:fixed;inset:0;z-index:120;background:#000;display:flex;align-items:center;justify-content:center}
 #xv img{max-width:100%;max-height:100%;object-fit:contain}
+#xv .xvs{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#xv .xvs::-webkit-scrollbar{display:none}
+#xv .xvp{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+#xv .xvc{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
 #xv button{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:10px 22px;font-weight:800}
 </style>
 <style>
@@ -1624,9 +1628,15 @@ async function xdDel(id){
     if(!w.ok)throw new Error('x');toast('削除しました');xdPoll();
   }catch(e){toast('削除できませんでした')}
 }
-function xdViewer(src){
-  const v=document.createElement('div');v.id='xv';v.innerHTML='<img alt="" src="'+src+'"><button type="button">閉じる</button>';
-  v.onclick=()=>v.remove();document.body.appendChild(v);
+function xdViewer(list,idx){
+  if(!Array.isArray(list))list=[list];idx=idx||0;
+  const v=document.createElement('div');v.id='xv';
+  v.innerHTML='<div class="xvs">'+list.map(p=>'<div class="xvp"><img alt="" src="'+p+'"></div>').join('')+'</div>'+(list.length>1?'<div class="xvc"></div>':'')+'<button type="button">閉じる</button>';
+  document.body.appendChild(v);
+  const sc=v.querySelector('.xvs'),c=v.querySelector('.xvc');
+  const upd=()=>{if(c)c.textContent=(Math.round(sc.scrollLeft/sc.clientWidth)+1)+' / '+list.length};
+  sc.scrollLeft=idx*sc.clientWidth;upd();sc.addEventListener('scroll',upd);
+  v.onclick=e=>{if(e.target.tagName!=='IMG')v.remove()};
 }
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -1641,7 +1651,7 @@ document.addEventListener('click',e=>{
   if(t.closest('[data-xeadd]')){const f=$('xd-efile');if(f)f.click();return}
   const es=t.closest('[data-xesave]');if(es){xdEditSave(es.dataset.xesave);return}
   if(t.closest('[data-xecancel]')){xdEditing=null;xdLoad(true);return}
-  const ph=t.closest('[data-xph]');if(ph){xdTap(ph,()=>xdViewer(ph.src));return}
+  const ph=t.closest('[data-xph]');if(ph){xdTap(ph,()=>{const q=ph.dataset.xph.split(':'),x=xdCache&&xdCache[q[0]];xdViewer(x&&x.ph&&x.ph.length?x.ph:[ph.src],+q[1])});return}
   if(t.id==='xdn'){view='diary';dyTab='xd';render(false);return}
   if(t.id==='sy-on')setTimeout(xdPoll,2200);
 });
