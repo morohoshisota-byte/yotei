@@ -1007,7 +1007,7 @@ function updateHeader(){
   $('fab').hidden=sec!=='cal';
   if(view==='diary'&&dyTab==='xd'){$('ttl').textContent='交換日記';$('ttl').style.fontSize='';$('b-prev').hidden=$('b-next').hidden=$('b-today').hidden=true}
 }
-function chipHTML(o){const c=catOf(o.ev.cat).c;return '<span class="chip" style="--c:'+c+'">'+esc(o.ev.title)+'</span>'}
+function chipHTML(o){const c=catOf(o.ev.cat).c;return '<span class="chip" data-mid="'+esc(o.id)+'" style="--c:'+c+'">'+esc(o.ev.title)+'</span>'}
 function liHTML(o,D){
   const c=catOf(o.ev.cat).c,sub=[o.ev.place,o.ev.repeat&&o.ev.repeat!=='none'?REPL[o.ev.repeat]+'の繰り返し':''].filter(Boolean).join(' ・ ');
   return '<button class="li" data-ev="'+esc(o.id)+'" style="--c:'+c+'"><span class="lt">'+rangeLabel(o,D)+'</span><span class="lb"><b>'+esc(o.ev.title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></button>';
@@ -1708,5 +1708,74 @@ window.addEventListener('resize',fit);
 ['b-prev','b-next','b-today'].forEach(function(i){var b=document.getElementById(i);if(b)new MutationObserver(fit).observe(b,{attributes:true,attributeFilter:['hidden']})});
 setTimeout(fit,300);
 })();
-</script></body>
+</script><script>
+// ===== 月の画面: 予定を長押ししてスライドで別の日へ移動 =====
+(function(){
+var T=null,drag=null,sup=0;
+function chipAt(t){return t&&t.closest?t.closest('.mc .chip[data-mid]'):null}
+document.addEventListener('touchstart',function(e){
+  if(e.touches.length!==1){if(T){clearTimeout(T.tm);T=null}return}
+  var c=chipAt(e.target);if(!c)return;
+  var p=e.touches[0];
+  T={x:p.clientX,y:p.clientY,tm:setTimeout(function(){start(c,T.x,T.y)},380)};
+},{passive:true});
+function start(c,x,y){
+  var cell=c.closest('.mc');if(!cell)return;
+  var g=document.createElement('div');g.className='dragghost';g.textContent=c.textContent;
+  g.style.setProperty('--c',c.style.getPropertyValue('--c')||'#007aff');
+  document.body.appendChild(g);
+  c.classList.add('dragsrc');
+  drag={id:c.dataset.mid,from:cell.dataset.d,c:c,g:g,over:null};
+  T=null;pos(x,y);
+}
+function pos(x,y){
+  drag.g.style.transform='translate('+(x-40)+'px,'+(y-44)+'px)';
+  var el=document.elementFromPoint(x,y),cell=el&&el.closest?el.closest('.mc'):null;
+  if(cell!==drag.over){
+    if(drag.over)drag.over.classList.remove('dropt');
+    if(cell)cell.classList.add('dropt');
+    drag.over=cell;
+  }
+}
+document.addEventListener('touchmove',function(e){
+  var p=e.touches[0];
+  if(drag){e.preventDefault();pos(p.clientX,p.clientY);return}
+  if(T&&(Math.abs(p.clientX-T.x)>8||Math.abs(p.clientY-T.y)>8)){clearTimeout(T.tm);T=null}
+},{passive:false});
+function end(e,cancel){
+  if(T){clearTimeout(T.tm);T=null}
+  if(!drag)return;
+  if(e.cancelable)e.preventDefault();
+  var dr=drag;drag=null;sup=Date.now();
+  dr.g.remove();dr.c.classList.remove('dragsrc');
+  if(dr.over)dr.over.classList.remove('dropt');
+  if(!cancel&&dr.over&&dr.over.dataset.d&&dr.over.dataset.d!==dr.from)moveEv(dr.id,dr.from,dr.over.dataset.d);
+}
+document.addEventListener('touchend',function(e){end(e,false)},{passive:false});
+document.addEventListener('touchcancel',function(e){end(e,true)},{passive:false});
+document.addEventListener('click',function(e){if(Date.now()-sup<600){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('contextmenu',function(e){if(chipAt(e.target))e.preventDefault()});
+function moveEv(id,from,to){
+  var ev=events.get(id);if(!ev)return;
+  var delta=Math.round((parseD(to)-parseD(from))/DAYMS);
+  if(!delta)return;
+  var ad=!!ev.allDay;
+  function sh(v){
+    if(!v)return v;
+    if(ad)return dkey(addDays(parseD(v),delta));
+    var q=parseDT(v),n=new Date(q.getFullYear(),q.getMonth(),q.getDate()+delta,q.getHours(),q.getMinutes());
+    return dkey(n)+'T'+hm(n);
+  }
+  var n=Object.assign({},ev,{start:sh(ev.start),end:sh(ev.end||ev.start)});
+  if(ev.until)n.until=dkey(addDays(parseD(ev.until),delta));
+  saveEvent(n);
+  var r=ev.repeat&&ev.repeat!=='none';
+  toast(r?'くり返しの予定を、'+(delta>0?delta+'日後':(-delta)+'日前')+'に動かしました':to.slice(5).replace('-','月')+'日に移動しました');
+}
+})();
+</script>
+<style>.mc .chip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.dragsrc{opacity:.3}
+.dragghost{position:fixed;left:0;top:0;z-index:3000;pointer-events:none;max-width:60vw;padding:7px 12px;border-radius:10px;background:var(--c,#007aff);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 28px rgba(0,0,0,.28);transform-origin:0 0}
+.mc.dropt{background:rgba(0,122,255,.16)!important;box-shadow:inset 0 0 0 2px #007aff!important}</style></body>
 </html>
