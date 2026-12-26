@@ -1587,10 +1587,10 @@ async function xdShrink(file){
   let bm;
   try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}
   catch(e){bm=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
-  const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,sc=Math.min(1,1000/Math.max(w,h));
+  const w=bm.width||bm.naturalWidth,h=bm.height||bm.naturalHeight,sc=Math.min(1,900/Math.max(w,h));
   const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
   c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
-  return c.toDataURL('image/jpeg',.72);
+  return c.toDataURL('image/jpeg',.7);
 }
 async function xdSend(){
   const bt=$('xd-send');if(!syn||!bt||bt.disabled)return;
@@ -1659,12 +1659,12 @@ document.addEventListener('input',e=>{if(e.target.id==='xd-edit'&&xdEditing)xdEd
 document.addEventListener('change',async e=>{
   if(e.target.id==='xd-efile'&&xdEditing){
     const fs=[...e.target.files];e.target.value='';
-    for(const f of fs){if(xdEditing.ph.length>=3){toast('写真は3枚までです');break}
+    for(const f of fs){if(xdEditing.ph.length>=10){toast('写真は10枚までです');break}
       try{xdEditing.ph.push(await xdShrink(f))}catch(err){toast('写真を読み込めませんでした')}}
     xdLoad(true);return}
   if(e.target.id!=='xd-file')return;
   const fs=[...e.target.files];e.target.value='';
-  for(const f of fs){if(xdDraft.length>=3){toast('写真は1回に3枚までです');break}
+  for(const f of fs){if(xdDraft.length>=10){toast('写真は10枚までです');break}
     try{xdDraft.push(await xdShrink(f))}catch(err){toast('写真を読み込めませんでした')}}
   xdPv();
 });
