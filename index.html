@@ -64,6 +64,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #xv .xvs::-webkit-scrollbar{display:none}
 #xv .xvp{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
 #xv .xvc{position:absolute;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700}
+#xv .xvsv{bottom:auto!important;left:auto!important;transform:none!important;top:calc(12px + env(safe-area-inset-top));right:14px;background:#fff!important;color:#000!important;padding:8px 18px!important}
+#xv .xvcl{bottom:calc(20px + env(safe-area-inset-bottom))}
 #xv button{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:10px 22px;font-weight:800}
 </style>
 <style>
@@ -1628,15 +1630,28 @@ async function xdDel(id){
     if(!w.ok)throw new Error('x');toast('削除しました');xdPoll();
   }catch(e){toast('削除できませんでした')}
 }
+async function xdSavePhoto(src){
+  try{
+    const b=await (await fetch(src)).blob();
+    const file=new File([b],'photo-'+Date.now()+'.jpg',{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file]});toast('共有メニューの「画像を保存」で保存できます');}catch(e){if(e&&e.name!=='AbortError')throw e}
+      return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('保存しました');
+  }catch(e){toast('保存できませんでした。写真を長押ししてください')}
+}
 function xdViewer(list,idx){
   if(!Array.isArray(list))list=[list];idx=idx||0;
   const v=document.createElement('div');v.id='xv';
-  v.innerHTML='<div class="xvs">'+list.map(p=>'<div class="xvp"><img alt="" src="'+p+'"></div>').join('')+'</div>'+(list.length>1?'<div class="xvc"></div>':'')+'<button type="button">閉じる</button>';
+  v.innerHTML='<div class="xvs">'+list.map(p=>'<div class="xvp"><img alt="" src="'+p+'"></div>').join('')+'</div>'+(list.length>1?'<div class="xvc"></div>':'')+'<button type="button" class="xvcl">閉じる</button><button type="button" class="xvsv">保存</button>';
   document.body.appendChild(v);
   const sc=v.querySelector('.xvs'),c=v.querySelector('.xvc');
   const upd=()=>{if(c)c.textContent=(Math.round(sc.scrollLeft/sc.clientWidth)+1)+' / '+list.length};
   sc.scrollLeft=idx*sc.clientWidth;upd();sc.addEventListener('scroll',upd);
-  v.onclick=e=>{if(e.target.tagName!=='IMG')v.remove()};
+  v.onclick=e=>{
+    if(e.target.closest('.xvsv')){xdSavePhoto(list[Math.round(sc.scrollLeft/sc.clientWidth)]);return}
+    if(e.target.tagName!=='IMG')v.remove()};
 }
 document.addEventListener('click',e=>{
   const t=e.target;
@@ -1814,5 +1829,5 @@ function moveEv(id,from,to){
 <style>.mc .chip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .dragsrc{opacity:.3}
 .dragghost{position:fixed;left:0;top:0;z-index:3000;pointer-events:none;max-width:60vw;padding:7px 12px;border-radius:10px;background:var(--c,#007aff);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 28px rgba(0,0,0,.28);transform-origin:0 0}
-.mc.dropt{background:rgba(0,122,255,.16)!important;box-shadow:inset 0 0 0 2px #007aff!important}</style><style>.xde{display:block;width:100%;min-height:90px;margin-top:6px;box-sizing:border-box;padding:9px 10px;font:inherit;font-size:15px;color:#000;background:#fff;border:1px solid rgba(0,0,0,.3);border-radius:10px;resize:vertical}.xdeb{display:flex;gap:8px;margin-top:8px}.xdeb button{flex:1;height:38px;font-size:14px}</style></body>
+.mc.dropt{background:rgba(0,122,255,.16)!important;box-shadow:inset 0 0 0 2px #007aff!important}</style><style>.xde{display:block;width:100%;min-height:90px;margin-top:6px;box-sizing:border-box;padding:9px 10px;font:inherit;font-size:15px;color:#000;background:#fff;border:1px solid rgba(0,0,0,.3);border-radius:10px;resize:vertical}.xdeb{display:flex;gap:8px;margin-top:8px}.xdeb button{flex:1;height:38px;font-size:14px}</style><style>#toast{z-index:300!important}</style></body>
 </html>
