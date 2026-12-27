@@ -559,7 +559,7 @@ body[data-sec]{--accent:#007aff;--accent-ink:#fff;--sel:rgba(0,122,255,.1);--sun
 @keyframes spGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}30%{opacity:1}100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}}
 @keyframes spBar{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
-</style></head>
+</style><style id="bkx">.bkm{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;font:inherit;font-size:16px;line-height:1.5;color:#000;background:#f1f1f1;border:0;border-radius:14px;resize:vertical;height:auto!important;min-height:78px}.li .lb{min-width:0}.li .lb small.bka{display:block;margin-top:2px;font-size:12px;color:#6b6b6b;font-weight:500}.li .lb small.bkn{display:block;margin-top:3px;font-size:12px;color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.sh-body .bkm{margin-top:10px}</style></head>
 <body data-sec="cal">
 <div id="splash" aria-hidden="true"><div class="sp-h"><b>Sota’s</b>schedule management</div><div class="sp-glow"></div><svg class="sp-star" viewBox="0 0 100 100"><defs><linearGradient id="spg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#ffb800"/></linearGradient></defs><path class="sp-line" pathLength="1" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/><path class="sp-fill" d="M50.00 12.00 L59.70 38.65 L88.04 39.64 L65.69 57.10 L73.51 84.36 L50.00 68.50 L26.49 84.36 L34.31 57.10 L11.96 39.64 L40.30 38.65Z"/></svg><div class="sp-t"><div class="l1">丸くなるな、</div><div class="l2">星になれ</div></div><div class="sp-bar"><i></i></div></div>
 <script>(function(){var el=document.getElementById('splash');if(!el)return;var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},650)}setTimeout(end,2800);el.addEventListener('click',end)})();</script>
@@ -678,6 +678,8 @@ body[data-sec]{--accent:#007aff;--accent-ink:#fff;--sel:rgba(0,122,255,.1);--sun
     </div>
     <div class="sh-body">
       <input id="b-title" class="title" placeholder="本の題名" maxlength="120" aria-label="本の題名">
+      <input id="b-author" class="title" placeholder="作者" maxlength="80" aria-label="作者" style="font-size:17px">
+      <textarea id="b-memo" class="bkm" maxlength="2000" rows="5" placeholder="この本のメモ" aria-label="この本のメモ"></textarea>
       <div class="rates" id="b-rates" role="group" aria-label="評価"></div>
       <div class="row"><span>読んだ日</span><input type="date" id="b-date" aria-label="読んだ日"></div>
       <p id="b-err" class="err" role="alert" hidden></p>
@@ -792,7 +794,7 @@ function loadLocal(){
     else ls.forEach(l=>{const ex=todo.lists.find(x=>x.id===l.id);if(ex)ex.name=l.name;else todo.lists.push(l)});
     for(const id in o.tasks){const t=o.tasks[id];if(t&&typeof t.title==='string'){if(!todo.lists.find(x=>x.id===t.list))t.list=todo.lists[0].id;todo.tasks[id]=t}}
   }}catch(e){}
-  try{const a=JSON.parse(localStorage.getItem(LSB)||'[]');a.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate])books.push({id:String(b.id),title:b.title,rate:b.rate,date:b.date,ts:Number(b.ts)||0})})}catch(e){}
+  try{const a=JSON.parse(localStorage.getItem(LSB)||'[]');a.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate])books.push({id:String(b.id),title:b.title,a:typeof b.a==='string'?b.a:'',m:typeof b.m==='string'?b.m:'',rate:b.rate,date:b.date,ts:Number(b.ts)||0})})}catch(e){}
   try{const o=JSON.parse(localStorage.getItem(LSR)||'{}');for(const k in o){const v=Number(o[k]);if(v>0)runs[k]=v}}catch(e){}
 }
 const LSR='sched.runs.v1',LST='sched.todo.v1';
@@ -876,7 +878,7 @@ function bookHTML(){
   const now=new Date(),ym=dkey(now).slice(0,7),y=ym.slice(0,4);
   const mo=books.filter(b=>b.date.slice(0,7)===ym).length,yr=books.filter(b=>b.date.slice(0,4)===y).length;
   return '<div class="rn"><div class="rn-tiles"><div><small>今月</small><b>'+mo+'<i>冊</i></b></div><div><small>今年</small><b>'+yr+'<i>冊</i></b></div><div><small>合計</small><b>'+books.length+'<i>冊</i></b></div></div>'
-   +'<form class="bq" id="bk-form" novalidate autocomplete="off"><input class="cn" id="bk-title" maxlength="120" placeholder="本の題名" aria-label="本の題名"><div class="rates" id="bk-rates" role="group" aria-label="評価">'+ratesHTML(bkRate)+'</div><div class="tq-r"><label class="cdl"><span>読んだ日</span><input type="date" class="cd" id="bk-date" aria-label="読んだ日"></label><button class="primary" type="submit">追加</button></div><p id="bk-err" class="err" role="alert" hidden></p></form>'
+   +'<form class="bq" id="bk-form" novalidate autocomplete="off"><input class="cn" id="bk-title" maxlength="120" placeholder="本の題名" aria-label="本の題名"><input class="cn" id="bk-author" maxlength="80" placeholder="作者" aria-label="作者" style="margin-top:8px"><textarea class="cn bkm" id="bk-memo" maxlength="2000" rows="3" placeholder="この本のメモ" aria-label="この本のメモ"></textarea><div class="rates" id="bk-rates" role="group" aria-label="評価">'+ratesHTML(bkRate)+'</div><div class="tq-r"><label class="cdl"><span>読んだ日</span><input type="date" class="cd" id="bk-date" aria-label="読んだ日"></label><button class="primary" type="submit">追加</button></div><p id="bk-err" class="err" role="alert" hidden></p></form>'
    +'<div id="bk-agg"></div><div id="bk-list"></div></div><div class="pad"></div>';
 }
 function bookList(){
@@ -897,14 +899,14 @@ function bookList(){
   const shown=books.filter(b=>!bkSel||b.date.startsWith(bkSel)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
   let l='<h3 class="ah">読んだ本'+(shown.length?'（'+shown.length+'冊）':'')+'</h3>';
   if(bkSel)l+='<div class="bkf">表示中: '+bkLabel(bkSel)+'<button type="button" data-act="bkclear">すべて表示</button></div>';
-  l+=shown.length?'<div class="ag" style="margin:0">'+shown.slice(0,bkN).map(b=>{const d=parseD(b.date);return '<button class="li" data-bk="'+esc(b.id)+'" style="--c:var(--accent)"><span class="lt">'+(d.getMonth()+1)+'/'+d.getDate()+'<br><small>'+d.getFullYear()+'</small></span><span class="lb"><b>'+esc(b.title)+'</b></span><span class="rtg" style="color:'+RCOL[b.rate]+'">'+b.rate+'</span></button>'}).join('')+'</div>'+(shown.length>bkN?'<button class="morebtn" data-act="bkmore">さらに表示</button>':''):'<div class="panel" style="margin:0"><div class="empty">該当する本はありません。</div></div>';
+  l+=shown.length?'<div class="ag" style="margin:0">'+shown.slice(0,bkN).map(b=>{const d=parseD(b.date);return '<button class="li" data-bk="'+esc(b.id)+'" style="--c:var(--accent)"><span class="lt">'+(d.getMonth()+1)+'/'+d.getDate()+'<br><small>'+d.getFullYear()+'</small></span><span class="lb"><b>'+esc(b.title)+'</b>'+(b.a?'<small class="bka">'+esc(b.a)+'</small>':'')+(b.m?'<small class="bkn">'+esc(b.m)+'</small>':'')+'</span><span class="rtg" style="color:'+RCOL[b.rate]+'">'+b.rate+'</span></button>'}).join('')+'</div>'+(shown.length>bkN?'<button class="morebtn" data-act="bkmore">さらに表示</button>':''):'<div class="panel" style="margin:0"><div class="empty">該当する本はありません。</div></div>';
   ls.innerHTML=l;
 }
 let bsId=null,bsRate='◎',bsArm=0;
 function openBook(id){
   const b=books.find(x=>x.id===id);if(!b)return;
   bsId=id;bsRate=b.rate;bsArm=0;
-  $('b-title').value=b.title;$('b-date').value=b.date;$('b-rates').innerHTML=ratesHTML(bsRate);
+  $('b-title').value=b.title;$('b-author').value=b.a||'';$('b-memo').value=b.m||'';$('b-date').value=b.date;$('b-rates').innerHTML=ratesHTML(bsRate);
   $('b-err').hidden=true;$('bs-del').textContent='この本を削除';$('bs-del').classList.remove('arm');
   $('bs').hidden=false;
 }
@@ -917,7 +919,7 @@ $('bs-form').addEventListener('submit',e=>{
   const t=$('b-title').value.trim(),d=$('b-date').value;
   if(!t){$('b-err').textContent='題名を入力してください。';$('b-err').hidden=false;return}
   if(!d){$('b-err').textContent='読んだ日を入力してください。';$('b-err').hidden=false;return}
-  b.title=t;b.date=d;b.rate=bsRate;mirrorBooks();closeBook();render(true);toast('保存しました');
+  b.title=t;b.a=$('b-author').value.trim();b.m=$('b-memo').value.trim();b.date=d;b.rate=bsRate;mirrorBooks();closeBook();render(true);toast('保存しました');
 });
 $('bs-del').addEventListener('click',()=>{
   if(!bsArm){bsArm=1;$('bs-del').textContent='もう一度押すと削除します';$('bs-del').classList.add('arm');setTimeout(()=>{if(bsArm){bsArm=0;$('bs-del').textContent='この本を削除'; $('bs-del').classList.remove('arm')}},3500);return}
@@ -1281,7 +1283,7 @@ $('main').addEventListener('submit',e=>{
     e.preventDefault();const t=$('bk-title').value.trim(),d=$('bk-date').value,err=$('bk-err');
     if(!t){err.textContent='題名を入力してください。';err.hidden=false;return}
     if(!d){err.textContent='読んだ日を入力してください。';err.hidden=false;return}
-    books.push({id:newId(),title:t,rate:bkRate,date:d,ts:Date.now()});mirrorBooks();render(true);toast('追加しました');return;
+    books.push({id:newId(),title:t,a:$('bk-author').value.trim(),m:$('bk-memo').value.trim(),rate:bkRate,date:d,ts:Date.now()});mirrorBooks();render(true);toast('追加しました');return;
   }
   if(e.target.id!=='rn-form')return;
   e.preventDefault();
@@ -1450,7 +1452,7 @@ $('bk-file').addEventListener('change',async e=>{
       mirrorTodo();
     }
     let bn=0;
-    if(j&&Array.isArray(j.books)){j.books.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate]&&!books.find(x=>x.id===String(b.id))){books.push({id:String(b.id),title:b.title,rate:b.rate,date:b.date,ts:Number(b.ts)||0});bn++}});mirrorBooks()}
+    if(j&&Array.isArray(j.books)){j.books.forEach(b=>{if(b&&b.id&&typeof b.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(b.date||'')&&RCOL[b.rate]&&!books.find(x=>x.id===String(b.id))){books.push({id:String(b.id),title:b.title,a:typeof b.a==='string'?b.a:'',m:typeof b.m==='string'?b.m:'',rate:b.rate,date:b.date,ts:Number(b.ts)||0});bn++}});mirrorBooks()}
     mirror();render(true);closeBk();toast('予定'+n+'件、日記'+m+'件、ラン'+r+'件、やること'+tn+'件、読書'+bn+'冊を読み込みました');
   }catch(err){toast('読み込めませんでした。バックアップファイルを選んでください')}
 });
