@@ -899,7 +899,7 @@ function bookList(){
   const shown=books.filter(b=>!bkSel||b.date.startsWith(bkSel)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts);
   let l='<h3 class="ah">読んだ本'+(shown.length?'（'+shown.length+'冊）':'')+'</h3>';
   if(bkSel)l+='<div class="bkf">表示中: '+bkLabel(bkSel)+'<button type="button" data-act="bkclear">すべて表示</button></div>';
-  l+=shown.length?'<div class="ag" style="margin:0">'+shown.slice(0,bkN).map(b=>{const d=parseD(b.date);return '<button class="li" data-bk="'+esc(b.id)+'" style="--c:var(--accent)"><span class="lt">'+(d.getMonth()+1)+'/'+d.getDate()+'<br><small>'+d.getFullYear()+'</small></span><span class="lb"><b>'+esc(b.title)+'</b>'+(b.a?'<small class="bka">'+esc(b.a)+'</small>':'')+(b.m?'<small class="bkn">'+esc(b.m)+'</small>':'')+'</span><span class="rtg" style="color:'+RCOL[b.rate]+'">'+b.rate+'</span></button>'}).join('')+'</div>'+(shown.length>bkN?'<button class="morebtn" data-act="bkmore">さらに表示</button>':''):'<div class="panel" style="margin:0"><div class="empty">該当する本はありません。</div></div>';
+  l+=shown.length?'<div class="ag" style="margin:0">'+shown.slice(0,bkN).map(b=>{const d=parseD(b.date);return '<button class="li" data-bk="'+esc(b.id)+'" style="--c:var(--accent)"><span class="lt">'+(d.getMonth()+1)+'/'+d.getDate()+'<br><small>'+d.getFullYear()+'</small></span><span class="lb"><b>'+esc(b.title)+'</b>'+'</span><span class="rtg" style="color:'+RCOL[b.rate]+'">'+b.rate+'</span></button>'}).join('')+'</div>'+(shown.length>bkN?'<button class="morebtn" data-act="bkmore">さらに表示</button>':''):'<div class="panel" style="margin:0"><div class="empty">該当する本はありません。</div></div>';
   ls.innerHTML=l;
 }
 let bsId=null,bsRate='◎',bsArm=0;
